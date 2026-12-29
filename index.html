@@ -46,15 +46,22 @@ h1,#sum{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-pat
 <div id="foot"><button id="about">About</button><span id="net" hidden>Offline, so no posters.</span></div>
 <script>
 {
-const $=i=>document.getElementById(i),ART={"tls":["en/1/13/X-Men_The_Last_Stand_2006_theatrical_poster.jpg",0.689],"orig":["en/0/08/X-Men_Origins_Wolverine_theatrical_poster.jpg",0.674],"fc":["en/5/55/X-MenFirstClassMoviePoster.jpg",0.674],"wolv":["en/7/74/The_Wolverine_posterUS.jpg",0.696],"dofp":["en/0/0c/X-Men_Days_of_Future_Past_poster.jpg",0.676],"apoc":["en/0/04/X-Men_-_Apocalypse.jpg",0.674],"dph":["en/9/9e/Dark_Phoenix_(film).png",0.676],"nmut":["en/1/1a/TheNewMutantsPoster.jpeg",0.666],"xmen":["en/8/81/X-MenfilmPoster.jpg",0.674],"logan":["en/3/37/Logan_2017_poster.jpg",0.675],"hulk":["en/f/f0/The_Incredible_Hulk_%28film%29_poster.jpg",0.677],"thor":["en/9/95/Thor_%28film%29_poster.jpg",0.677],"av":["en/8/8a/The_Avengers_%282012_film%29_poster.jpg",0.677],"tdw":["en/7/7f/Thor_The_Dark_World_poster.jpg",0.677],"g1":["en/3/33/Guardians_of_the_Galaxy_%28film%29_poster.jpg",0.677],"am":["en/1/12/Ant-Man_%28film%29_poster.jpg",0.677],"ds":["en/a/a1/Doctor_Strange_%282016_film%29_poster.jpg",0.677],"smh":["en/f/f9/Spider-Man_Homecoming_poster.jpg",0.677],"bp":["en/d/d6/Black_Panther_%28film%29_poster.jpg",0.675],"amw":["en/2/2c/Ant-Man_and_the_Wasp_poster.jpg",0.675],"eg":["en/0/0d/Avengers_Endgame_poster.jpg",0.675],"bw":["en/e/e9/Black_Widow_%282021_film%29_poster.jpg",0.674],"et":["en/9/9b/Eternals_%28film%29_poster.jpeg",0.676],"mom":["en/1/17/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpg",0.674],"wf":["en/3/3b/Black_Panther_Wakanda_Forever_poster.jpg",0.675],"g3":["en/7/74/Guardians_of_the_Galaxy_Vol._3_poster.jpg",0.674],"dw":["en/4/4c/Deadpool_%26_Wolverine_poster.jpg",0.674],"tb":["en/9/90/Thunderbolts%2A_poster.jpg",0.676],"bnd":["en/9/9a/Spider-Man_Brand_New_Day_poster.jpg",0.667],"sw":["commons/7/7a/Avengers_Secret_Wars_logo.jpg",2.367],"fws":["en/9/9a/The_Falcon_and_the_Winter_Soldier_logo.png",1.784],"mm":["en/a/ac/Ms._Marvel_%28miniseries%29_logo.jpg",1.781],"loki1":["en/c/c9/Loki_season_1_poster.jpeg",0.674],"x2":["en/3/3e/X2_poster.jpg",0.677],"im":["en/0/02/Iron_Man_%282008_film%29_poster.jpg",0.677],"im2":["en/e/ed/Iron_Man_2_poster.jpg",0.677],"tfa":["en/3/37/Captain_America_The_First_Avenger_poster.jpg",0.677],"im3":["en/1/19/Iron_Man_3_poster.jpg",0.675],"ws":["en/9/9e/Captain_America_The_Winter_Soldier_poster.jpg",0.677],"aou":["en/f/ff/Avengers_Age_of_Ultron_poster.jpg",0.677],"cw":["en/5/53/Captain_America_Civil_War_poster.jpg",0.677],"g2":["en/3/32/Guardians_of_the_Galaxy_Vol._2_poster.jpg",0.674],"rag":["en/7/7d/Thor_Ragnarok_poster.jpg",0.675],"iw":["en/4/4d/Avengers_Infinity_War_poster.jpg",0.675],"cm":["en/4/4e/Captain_Marvel_%28film%29_poster.jpg",0.675],"ffh":["en/b/bd/Spider-Man_Far_From_Home_poster.jpg",0.675],"sc":["en/7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg",0.674],"nwh":["en/0/00/Spider-Man_No_Way_Home_poster.jpg",0.667],"tlt":["en/8/88/Thor_Love_and_Thunder_poster.jpeg",0.675],"q":["en/3/30/Ant-Man_and_the_Wasp_Quantumania_poster.jpg",0.672],"tm":["en/7/7a/The_Marvels_poster.jpg",0.674],"bnw":["en/a/a4/Captain_America_Brave_New_World_poster.jpg",0.674],"ff":["en/1/13/The_Fantastic_Four_First_Steps_poster.jpg",0.676],"dd":["en/e/ee/Avengers_Doomsday_poster.jpg",0.693],"wv":["en/2/20/WandaVision_logo.png",1.736],"hk":["en/7/7a/Hawkeye_%28miniseries%29_logo.png",1.781],"vq":["en/d/d5/VisionQuest_logo.jpg",1.5],"loki2":["en/4/4b/Loki_season_2_poster.jpg",0.674],"sm2":["en/4/4e/Spider-Man_2_USA_poster.jpg",0.676],"asm2":["en/2/24/The_Amazing_Spider-Man_2_poster.jpg",0.676],"dd15":["en/8/8a/Daredevil_%28TV_series%29_logo.jpg",1.784],"mk":["en/a/a8/Moon_Knight_%28miniseries%29_logo.jpg",1.781],"ec":["en/9/99/Echo_%28miniseries%29_logo.jpg",1.828],"hol":["en/e/e3/The_Guardians_of_the_Galaxy_Holiday_Special_poster.jpg",0.674],"sm3":["en/7/7a/Spider-Man_3%2C_International_Poster.jpg",0.681],"dp1":["en/2/23/Deadpool_%282016_poster%29.png",0.668],"ddb1":["en/7/7d/Daredevil_Born_Again_season_1_poster.jpg",0.675],"sh":["en/3/32/She-Hulk_Attorney_at_Law_logo.jpg",1.778],"ag":["en/7/70/Agatha_All_Along_logo.jpg",1.776],"pun":["en/a/a0/The_Punisher_One_Last_Kill_poster.jpg",0.675],"wif":["en/b/b6/What_If...%3F_%28TV_series%29_logo.png",1.78],"sm1":["en/6/6c/Spider-Man_%282002_film%29_poster.jpg",0.679],"asm1":["en/e/e0/The_Amazing_Spider-Man_%28film%29_poster.jpg",0.674],"dp2":["en/c/cf/Deadpool_2_poster.jpg",0.675],"ddb2":["en/0/02/Daredevil_Born_Again_season_2_poster.jpeg",0.675],"si":["en/9/91/Secret_Invasion_%28miniseries%29_logo.jpg",2.551],"ih":["en/e/e9/Ironheart_%28miniseries%29_logo.png",2.111],"wbn":["en/0/06/Werewolf_by_Night_%28TV_special%29_poster.jpg",0.677],"wm":["en/b/bd/Wonder_Man_(TV_series)_logo.png",1.78]},LOGO={"mm":"logos/mm.png","hk":"logos/hk.png","g2":"logos/g2.png","et":"logos/et.png","cm":"logos/cm.png","smh":"logos/smh.png","bp":"logos/bp.png","ffh":"logos/ffh.png","cw":"logos/cw.png","ds":"logos/ds.png","q":"logos/q.png","amw":"logos/amw.png","am":"logos/am.png","rag":"logos/rag.png","aou":"logos/aou.png","tlt":"logos/tlt.png","g1":"logos/g1.png","hulk":"logos/hulk.png","tdw":"logos/tdw.png","thor":"logos/thor.png","im":"logos/im.png","im3":"logos/im3.png","im2":"logos/im2.png","mom":"logos/mom.png","tfa":"logos/tfa.png","bw":"logos/bw.png","sw":"logos/sw.png","dd":"logos/dd.png","bnd":"logos/bnd.png","fws":"logos/fws.png","wv":"logos/wv.png","ff":"logos/ff.png","tb":"logos/tb.png","bnw":"logos/bnw.png","dw":"logos/dw.png","sc":"logos/sc.png","wf":"logos/wf.png","nwh":"logos/nwh.png","iw":"logos/iw.png","eg":"logos/eg.png","av":"logos/av.png","xmen":"logos/xmen.png","x2":"logos/x2.jpg","loki1":"logos/loki.png","loki2":"logos/loki.png"};
+const $=i=>document.getElementById(i),ART={"blade":["en/1/19/Blade_movie.jpg",0.667],"blade2":["en/6/6d/Blade_II_movie.jpg",0.789],"blade3":["en/8/86/Blade_Trinity_poster.JPG",0.674],"dd03":["en/0/04/Daredevil_poster.JPG",0.667],"elek":["en/2/21/Elektra_teaser.jpg",0.675],"ff05":["en/4/4a/Fantastic_Four_poster.jpg",0.677],"ff07":["en/e/e6/Fantastic_Four_2_Poster.jpg",0.698],"ven1":["en/1/10/Venom_(2018_film)_poster.png",0.704],"ven2":["en/a/a7/Venom_Let_There_Be_Carnage_poster.jpg",0.674],"ven3":["en/a/a3/Venom_The_Last_Dance_Poster.jpg",0.667],"punS":["en/f/fc/Punisher_(TV_series)_logo.jpg",1.777],"jj":["en/2/22/Jessica_Jones_(TV_series)_logo.jpg",1.776],"lc":["en/0/01/Luke_Cage_(TV_series)_logo.png",1.784],"ifi":["en/e/eb/Iron_Fist_(TV_series)_logo.png",1.786],"def":["en/7/72/The_Defenders_(miniseries)_logo.jpg",1.765],"ac":["en/1/14/Agent_Carter_(TV_series)_logo.png",1.863],"inh":["en/2/2f/Inhumans_(TV_series)_logo.jpg",1.775],"aos":["en/1/1a/Agents_of_S.H.I.E.L.D._logo.jpg",1.784],"tls":["en/1/13/X-Men_The_Last_Stand_2006_theatrical_poster.jpg",0.689],"orig":["en/0/08/X-Men_Origins_Wolverine_theatrical_poster.jpg",0.674],"fc":["en/5/55/X-MenFirstClassMoviePoster.jpg",0.674],"wolv":["en/7/74/The_Wolverine_posterUS.jpg",0.696],"dofp":["en/0/0c/X-Men_Days_of_Future_Past_poster.jpg",0.676],"apoc":["en/0/04/X-Men_-_Apocalypse.jpg",0.674],"dph":["en/9/9e/Dark_Phoenix_(film).png",0.676],"nmut":["en/1/1a/TheNewMutantsPoster.jpeg",0.666],"xmen":["en/8/81/X-MenfilmPoster.jpg",0.674],"logan":["en/3/37/Logan_2017_poster.jpg",0.675],"hulk":["en/f/f0/The_Incredible_Hulk_%28film%29_poster.jpg",0.677],"thor":["en/9/95/Thor_%28film%29_poster.jpg",0.677],"av":["en/8/8a/The_Avengers_%282012_film%29_poster.jpg",0.677],"tdw":["en/7/7f/Thor_The_Dark_World_poster.jpg",0.677],"g1":["en/3/33/Guardians_of_the_Galaxy_%28film%29_poster.jpg",0.677],"am":["en/1/12/Ant-Man_%28film%29_poster.jpg",0.677],"ds":["en/a/a1/Doctor_Strange_%282016_film%29_poster.jpg",0.677],"smh":["en/f/f9/Spider-Man_Homecoming_poster.jpg",0.677],"bp":["en/d/d6/Black_Panther_%28film%29_poster.jpg",0.675],"amw":["en/2/2c/Ant-Man_and_the_Wasp_poster.jpg",0.675],"eg":["en/0/0d/Avengers_Endgame_poster.jpg",0.675],"bw":["en/e/e9/Black_Widow_%282021_film%29_poster.jpg",0.674],"et":["en/9/9b/Eternals_%28film%29_poster.jpeg",0.676],"mom":["en/1/17/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpg",0.674],"wf":["en/3/3b/Black_Panther_Wakanda_Forever_poster.jpg",0.675],"g3":["en/7/74/Guardians_of_the_Galaxy_Vol._3_poster.jpg",0.674],"dw":["en/4/4c/Deadpool_%26_Wolverine_poster.jpg",0.674],"tb":["en/9/90/Thunderbolts%2A_poster.jpg",0.676],"bnd":["en/9/9a/Spider-Man_Brand_New_Day_poster.jpg",0.667],"sw":["commons/7/7a/Avengers_Secret_Wars_logo.jpg",2.367],"fws":["en/9/9a/The_Falcon_and_the_Winter_Soldier_logo.png",1.784],"mm":["en/a/ac/Ms._Marvel_%28miniseries%29_logo.jpg",1.781],"loki1":["en/c/c9/Loki_season_1_poster.jpeg",0.674],"x2":["en/3/3e/X2_poster.jpg",0.677],"im":["en/0/02/Iron_Man_%282008_film%29_poster.jpg",0.677],"im2":["en/e/ed/Iron_Man_2_poster.jpg",0.677],"tfa":["en/3/37/Captain_America_The_First_Avenger_poster.jpg",0.677],"im3":["en/1/19/Iron_Man_3_poster.jpg",0.675],"ws":["en/9/9e/Captain_America_The_Winter_Soldier_poster.jpg",0.677],"aou":["en/f/ff/Avengers_Age_of_Ultron_poster.jpg",0.677],"cw":["en/5/53/Captain_America_Civil_War_poster.jpg",0.677],"g2":["en/3/32/Guardians_of_the_Galaxy_Vol._2_poster.jpg",0.674],"rag":["en/7/7d/Thor_Ragnarok_poster.jpg",0.675],"iw":["en/4/4d/Avengers_Infinity_War_poster.jpg",0.675],"cm":["en/4/4e/Captain_Marvel_%28film%29_poster.jpg",0.675],"ffh":["en/b/bd/Spider-Man_Far_From_Home_poster.jpg",0.675],"sc":["en/7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg",0.674],"nwh":["en/0/00/Spider-Man_No_Way_Home_poster.jpg",0.667],"tlt":["en/8/88/Thor_Love_and_Thunder_poster.jpeg",0.675],"q":["en/3/30/Ant-Man_and_the_Wasp_Quantumania_poster.jpg",0.672],"tm":["en/7/7a/The_Marvels_poster.jpg",0.674],"bnw":["en/a/a4/Captain_America_Brave_New_World_poster.jpg",0.674],"ff":["en/1/13/The_Fantastic_Four_First_Steps_poster.jpg",0.676],"dd":["en/e/ee/Avengers_Doomsday_poster.jpg",0.693],"wv":["en/2/20/WandaVision_logo.png",1.736],"hk":["en/7/7a/Hawkeye_%28miniseries%29_logo.png",1.781],"vq":["en/d/d5/VisionQuest_logo.jpg",1.5],"loki2":["en/4/4b/Loki_season_2_poster.jpg",0.674],"sm2":["en/4/4e/Spider-Man_2_USA_poster.jpg",0.676],"asm2":["en/2/24/The_Amazing_Spider-Man_2_poster.jpg",0.676],"dd15":["en/8/8a/Daredevil_%28TV_series%29_logo.jpg",1.784],"mk":["en/a/a8/Moon_Knight_%28miniseries%29_logo.jpg",1.781],"ec":["en/9/99/Echo_%28miniseries%29_logo.jpg",1.828],"hol":["en/e/e3/The_Guardians_of_the_Galaxy_Holiday_Special_poster.jpg",0.674],"sm3":["en/7/7a/Spider-Man_3%2C_International_Poster.jpg",0.681],"dp1":["en/2/23/Deadpool_%282016_poster%29.png",0.668],"ddb1":["en/7/7d/Daredevil_Born_Again_season_1_poster.jpg",0.675],"sh":["en/3/32/She-Hulk_Attorney_at_Law_logo.jpg",1.778],"ag":["en/7/70/Agatha_All_Along_logo.jpg",1.776],"pun":["en/a/a0/The_Punisher_One_Last_Kill_poster.jpg",0.675],"wif":["en/b/b6/What_If...%3F_%28TV_series%29_logo.png",1.78],"sm1":["en/6/6c/Spider-Man_%282002_film%29_poster.jpg",0.679],"asm1":["en/e/e0/The_Amazing_Spider-Man_%28film%29_poster.jpg",0.674],"dp2":["en/c/cf/Deadpool_2_poster.jpg",0.675],"ddb2":["en/0/02/Daredevil_Born_Again_season_2_poster.jpeg",0.675],"si":["en/9/91/Secret_Invasion_%28miniseries%29_logo.jpg",2.551],"ih":["en/e/e9/Ironheart_%28miniseries%29_logo.png",2.111],"wbn":["en/0/06/Werewolf_by_Night_%28TV_special%29_poster.jpg",0.677],"wm":["en/b/bd/Wonder_Man_(TV_series)_logo.png",1.78]},LOGO={"mm":"logos/mm.png","hk":"logos/hk.png","g2":"logos/g2.png","et":"logos/et.png","cm":"logos/cm.png","smh":"logos/smh.png","bp":"logos/bp.png","ffh":"logos/ffh.png","cw":"logos/cw.png","ds":"logos/ds.png","q":"logos/q.png","amw":"logos/amw.png","am":"logos/am.png","rag":"logos/rag.png","aou":"logos/aou.png","tlt":"logos/tlt.png","g1":"logos/g1.png","hulk":"logos/hulk.png","tdw":"logos/tdw.png","thor":"logos/thor.png","im":"logos/im.png","im3":"logos/im3.png","im2":"logos/im2.png","mom":"logos/mom.png","tfa":"logos/tfa.png","bw":"logos/bw.png","sw":"logos/sw.png","dd":"logos/dd.png","bnd":"logos/bnd.png","fws":"logos/fws.png","wv":"logos/wv.png","ff":"logos/ff.png","tb":"logos/tb.png","bnw":"logos/bnw.png","dw":"logos/dw.png","sc":"logos/sc.png","wf":"logos/wf.png","nwh":"logos/nwh.png","iw":"logos/iw.png","eg":"logos/eg.png","av":"logos/av.png","xmen":"logos/xmen.png","x2":"logos/x2.jpg","loki1":"logos/loki.png","loki2":"logos/loki.png"};
 // id, title, year, minutes, what to know. In release order
 const N=[
+['blade','Blade',1998,120,'Vampire hunter. Long before the MCU.'],
 ['xmen','X-Men',2000,104,'The original X-Men, Professor X and Magneto.'],
+['blade2','Blade II',2002,117,'More vampires. Directed by Guillermo del Toro.'],
 ['sm1','Spider-Man',2002,121,'Tobey Maguire’s Spider-Man. Where it all started.'],
+['dd03','Daredevil (2003)',2003,103,'Not the MCU version. Ben Affleck plays Daredevil.'],
 ['x2','X2: X-Men United',2003,134,'The original X-Men again.'],
 ['sm2','Spider-Man 2',2004,127,'Tobey Maguire again. Many people’s favourite.'],
+['blade3','Blade: Trinity',2004,113,'The last Blade film.'],
+['elek','Elektra',2005,97,'Spin-off of the 2003 Daredevil film.'],
+['ff05','Fantastic Four (2005)',2005,106,'The older Fantastic Four. Not the MCU version.'],
 ['tls','X-Men: The Last Stand',2006,104,'The third film with the original X-Men.'],
 ['sm3','Spider-Man 3',2007,139,'Tobey Maguire’s last solo one. Messy.'],
+['ff07','Fantastic Four: Rise of the Silver Surfer',2007,92,'Sequel to the 2005 film.'],
 ['im','Iron Man',2008,126,'Tony Stark. The MCU starts here.'],
 ['hulk','The Incredible Hulk',2008,112,'Bruce Banner, played by Edward Norton.'],
 ['orig','X-Men Origins: Wolverine',2009,107,'Wolverine before the X-Men.'],
@@ -66,26 +73,35 @@ const N=[
 ['asm1','The Amazing Spider-Man',2012,136,'Andrew Garfield’s Spider-Man.'],
 ['im3','Iron Man 3',2013,130,'Tony Stark after The Avengers.'],
 ['wolv','The Wolverine',2013,126,'Wolverine in Japan.'],
+['aos','Agents of S.H.I.E.L.D.',2013,5712,'Series, seven seasons. S.H.I.E.L.D. agents between the films. Watch The Winter Soldier after episode 16 of season 1.'],
 ['tdw','Thor: The Dark World',2013,112,'Thor and Loki again.'],
 ['ws','Captain America: The Winter Soldier',2014,136,'Steve Rogers in a spy thriller.'],
 ['asm2','The Amazing Spider-Man 2',2014,142,'Andrew Garfield again.'],
 ['dofp','X-Men: Days of Future Past',2014,131,'The original X-Men and the young ones in one film.'],
 ['g1','Guardians of the Galaxy',2014,121,'The space crew.'],
+['ac','Agent Carter',2015,756,'Series, two seasons. Peggy Carter in the 1940s.'],
 ['dd15','Daredevil',2015,2100,'Series, three seasons, originally on Netflix. Matt Murdock and Wilson Fisk.'],
 ['aou','Avengers: Age of Ultron',2015,141,'The second team-up. Introduces Wanda and Vision.'],
 ['am','Ant-Man',2015,117,'Scott Lang, in a heist comedy.'],
+['jj','Jessica Jones',2015,1950,'Series, three seasons, originally on Netflix. A private detective with powers.'],
 ['dp1','Deadpool',2016,108,'Wade Wilson. Very much not for kids.'],
 ['cw','Captain America: Civil War',2016,147,'Team Cap against Team Iron Man.'],
 ['apoc','X-Men: Apocalypse',2016,144,'The young X-Men in the 1980s.'],
+['lc','Luke Cage',2016,1456,'Series, two seasons, originally on Netflix. A man with unbreakable skin in Harlem.'],
 ['ds','Doctor Strange',2016,115,'Stephen Strange and magic.'],
 ['logan','Logan',2017,137,'Hugh Jackman as an older Wolverine.'],
+['ifi','Iron Fist',2017,1265,'Series, two seasons, originally on Netflix. Danny Rand.'],
 ['g2','Guardians of the Galaxy Vol. 2',2017,136,'The space crew again.'],
 ['smh','Spider-Man: Homecoming',2017,133,'Tom Holland’s first solo film.'],
+['def','The Defenders',2017,400,'Series, one season, originally on Netflix. A team-up. Fits between seasons 2 and 3 of Daredevil.'],
+['inh','Inhumans',2017,336,'Series, one season. A royal family with powers.'],
 ['rag','Thor: Ragnarok',2017,130,'Thor, but funny.'],
+['punS','The Punisher',2017,1378,'Series, two seasons, originally on Netflix. Frank Castle. Watch it after season 2 of Daredevil.'],
 ['bp','Black Panther',2018,134,'T’Challa and Wakanda.'],
 ['iw','Avengers: Infinity War',2018,149,'Everyone against Thanos.'],
 ['dp2','Deadpool 2',2018,119,'More Wade Wilson.'],
 ['amw','Ant-Man and the Wasp',2018,118,'Scott Lang and Hope van Dyne.'],
+['ven1','Venom',2018,112,'Eddie Brock and the alien in his body.'],
 ['cm','Captain Marvel',2019,124,'Carol Danvers, in the 1990s.'],
 ['eg','Avengers: Endgame',2019,181,'Straight after Infinity War. The big one. The 2026 Encore version adds new scenes at the end. Save those for right before Doomsday.'],
 ['dph','Dark Phoenix',2019,114,'The last film with the young X-Men. About Jean Grey.'],
@@ -97,6 +113,7 @@ const N=[
 ['bw','Black Widow',2021,134,'Natasha, and her sister Yelena.'],
 ['wif','What If...?',2021,860,'Animated series, three seasons. What-if versions of the films.'],
 ['sc','Shang-Chi and the Legend of the Ten Rings',2021,132,'Shang-Chi. Stands mostly alone.'],
+['ven2','Venom: Let There Be Carnage',2021,97,'The second Venom film.'],
 ['et','Eternals',2021,156,'A big new team. Stands mostly alone.'],
 ['hk','Hawkeye',2021,279,'Series. Clint Barton and Kate Bishop.'],
 ['nwh','Spider-Man: No Way Home',2021,148,'Tom Holland’s third. Go in blind.'],
@@ -116,6 +133,7 @@ const N=[
 ['ec','Echo',2024,220,'Series. Maya Lopez from Hawkeye.'],
 ['dw','Deadpool & Wolverine',2024,128,'Deadpool and Wolverine join the MCU.'],
 ['ag','Agatha All Along',2024,379,'Series. Agatha from WandaVision.'],
+['ven3','Venom: The Last Dance',2024,109,'The last Venom film.'],
 ['bnw','Captain America: Brave New World',2025,118,'Sam Wilson as Captain America.'],
 ['ddb1','Daredevil: Born Again season 1',2025,430,'Series. Matt Murdock returns.'],
 ['tb','Thunderbolts*',2025,127,'Yelena, Bucky and a team of misfits.'],
@@ -130,41 +148,41 @@ const N=[
 ['sw','Avengers: Secret Wars',2027,0,'The next movie, on 17 December 2027. No other MCU film is scheduled in between. The date could move. Stay away from the cast list.']
 ].map(([id,name,yr,min,why])=>({id,name,yr,min,why})),REL=N.map(n=>n.id);
 // story lines, from>to. The map draws every one of them
-const E='xmen>x2 x2>tls x2>orig tls>wolv wolv>dofp fc>dofp dofp>apoc apoc>dph dofp>logan logan>dw dp1>dp2 dp2>dw sm1>sm2 sm2>sm3 sm3>nwh asm1>asm2 asm2>nwh av>ws im3>aou im>im2 im2>av hulk>av thor>av tfa>av av>im3 av>tdw av>aou tfa>ws ws>aou ws>cw aou>cw g1>g2 g2>iw am>cw tdw>rag rag>iw ds>iw cw>smh cw>bp cw>amw smh>iw bp>iw iw>eg amw>eg cm>eg eg>ffh eg>wv eg>fws eg>loki1 eg>bw eg>sc eg>et eg>mm eg>tlt eg>sh eg>wf eg>hol eg>q eg>si ffh>nwh nwh>mom wv>mom loki1>wif loki1>loki2 bw>hk hk>ec mm>tm wv>tm wv>ag hol>g3 loki2>dw wf>ih fws>bnw fws>tb bw>tb sc>wm dd15>ddb1 ddb1>ddb2 ddb2>pun pun>bnd nwh>bnd ag>vq bnd>dd mom>dd bnw>dd tb>dd ff>dd dw>dd dd>sw'.split(' ').map(e=>e.split('>'));
+const E='xmen>x2 x2>tls x2>orig tls>wolv wolv>dofp fc>dofp dofp>apoc apoc>dph dofp>logan logan>dw dp1>dp2 dp2>dw sm1>sm2 sm2>sm3 sm3>nwh asm1>asm2 asm2>nwh av>ws im>im2 im2>av hulk>av thor>av tfa>av av>im3 av>tdw av>aou tfa>ws ws>aou ws>cw aou>cw g1>g2 g2>iw am>cw tdw>rag rag>iw ds>iw cw>smh cw>bp cw>amw smh>iw bp>iw iw>eg amw>eg cm>eg eg>ffh eg>wv eg>fws eg>loki1 eg>bw eg>sc eg>et eg>mm eg>tlt eg>sh eg>wf eg>hol eg>q eg>si ffh>nwh nwh>mom wv>mom loki1>wif loki1>loki2 bw>hk hk>ec mm>tm wv>tm wv>ag hol>g3 loki2>dw wf>ih fws>bnw fws>tb bw>tb sc>wm dd15>ddb1 ddb1>ddb2 ddb2>pun pun>bnd nwh>bnd ag>vq bnd>dd mom>dd bnw>dd tb>dd ff>dd dw>dd dd>sw blade>blade2 blade2>blade3 blade3>dw dd03>elek elek>dw ff05>ff07 ff07>dw ven1>ven2 ven2>nwh nwh>ven3 av>aos aos>aou tfa>ac ac>eg dd15>punS punS>ddb1 jj>lc lc>def dd15>ifi ifi>def def>ddb1 inh>mom sc>dd'.split(' ').map(e=>e.split('>'));
 // the map, top to bottom in release order: title:x, or ~title:x where a line from that title passes through the row.
-// Worked out by a script so that no two lines cross
-const MAP=`xmen:-1594 sm1:886
-x2:-1594 sm2:886
-tls:-1862 orig:-1594 hulk:-268 im:0 sm3:886
-~tls:-1862 fc:-1711 tfa:-419 ~hulk:-268 im2:0 thor:268 ~sm3:886
-~tls:-1862 ~fc:-1711 ~tfa:-419 av:-268 asm1:735 ~sm3:886
-wolv:-1862 ~fc:-1711 ws:-419 ~av:-268 im3:-117 tdw:151 asm2:735 ~sm3:886
-dp1:-2130 dofp:-1711 ~ws:-419 aou:-268 am:0 ~tdw:151 g1:302 ~asm2:852 ~sm3:886 dd15:1051
-~dp1:-2130 logan:-1979 apoc:-1711 cw:-419 ds:0 ~tdw:151 g2:302 ~asm2:852 ~sm3:886 ~dd15:1051
-~dp1:-2130 ~logan:-1979 ~apoc:-1711 ~cw:-570 bp:-419 smh:-151 ~ds:0 rag:151 ~g2:302 ~asm2:852 ~sm3:886 ~dd15:1051
-dp2:-2130 ~logan:-1979 ~apoc:-1711 amw:-570 iw:0 cm:268 ~asm2:852 ~sm3:886 ~dd15:1051
-~dp2:-2130 ~logan:-1979 dph:-1711 eg:0 ~asm2:852 ~sm3:886 ~dd15:1051
-nmut:-2281 ~dp2:-2130 ~logan:-1979 loki1:-1780 fws:-1498 bw:-1216 ~eg:0 wv:419 ffh:701 ~asm2:852 ~sm3:886 ~dd15:1051
-mk:-2295 ~dp2:-2130 ~logan:-1979 ~loki1:-1828 wif:-1663 ~fws:-1498 ~bw:-1464 hk:-1299 sc:-1017 ~eg:0 et:151 ~wv:598 nwh:852 ~dd15:1051
-wbn:-2295 ~dp2:-2130 ~logan:-1979 ~loki1:-1828 ~fws:-1498 ~bw:-1464 ~hk:-1299 ~sc:-1134 sh:-969 tlt:-687 q:-419 hol:-151 ~eg:0 wf:151 mm:433 ~wv:598 mom:749 ~nwh:900 ~dd15:1051
-~dp2:-2130 ~logan:-1979 loki2:-1828 ~fws:-1498 ~bw:-1464 ec:-1299 ~sc:-1134 g3:-282 si:0 ~wf:165 tm:447 ~wv:598 ~mom:749 ~nwh:900 ~dd15:1051
-dw:-1979 bnw:-1567 tb:-1299 ~sc:-1134 ff:-969 ih:165 ag:584 ~mom:749 ~nwh:900 ddb1:1051
-~dw:-1979 ~bnw:-1567 ~tb:-1299 wm:-1134 ~ff:-969 ~ag:584 ~mom:749 ~nwh:900 ddb2:1051
-~dw:-1979 ~bnw:-1567 ~tb:-1299 ~ff:-969 ~ag:584 ~mom:749 ~nwh:900 pun:1051
-~dw:-1979 ~bnw:-1567 ~tb:-1299 ~ff:-969 vq:584 ~mom:749 bnd:900
-dd:-1299
-sw:-1299`;
+// Sequels in one row sit side by side. Worked out by a script that avoids crossing lines
+const MAP=`sm1:-2399 sm2:-2131 sm3:-1863 xmen:-791 x2:-523 tls:-255 blade:13 blade2:281 blade3:549 ff05:817 ff07:1085 dd03:1353 elek:1621
+~sm3:-1890 orig:-1072 tfa:-804 thor:-536 hulk:-268 im:0 im2:268 fc:536 ~tls:687 ~blade3:1106 ~ff07:1140 ~elek:1174
+~sm3:-1890 asm1:-1739 ~tfa:-804 av:-268 im3:0 ~fc:536 wolv:687 ~blade3:1106 ~ff07:1140 ~elek:1174
+~sm3:-1890 asm2:-1739 ~tfa:-804 ws:-653 aos:-371 ~av:-206 tdw:-55 g1:247 dofp:536 ~blade3:1106 ~ff07:1140 ~elek:1174
+dd15:-2385 jj:-2055 ~sm3:-1890 ~asm2:-1856 ac:-804 ~ws:-625 aou:-474 am:-206 ~tdw:-55 ~g1:247 ~dofp:536 dp1:955 ~blade3:1106 ~ff07:1140 ~elek:1174
+~dd15:-2516 ifi:-2351 lc:-2055 ~sm3:-1890 ~asm2:-1856 ~ac:-804 cw:-474 ~tdw:-55 ds:96 ~g1:247 apoc:536 logan:804 ~dp1:955 ~blade3:1106 ~ff07:1140 ~elek:1174
+~dd15:-2516 punS:-2351 def:-2055 ~sm3:-1890 ~asm2:-1856 inh:-1286 ~ac:-804 ~cw:-474 smh:-323 rag:-55 ~ds:96 g2:247 ~apoc:536 ~logan:804 ~dp1:955 ~blade3:1106 ~ff07:1140 ~elek:1174
+~dd15:-2516 ~punS:-2351 ~def:-2055 ~sm3:-1890 ~asm2:-1856 ven1:-1705 ~inh:-1286 ~ac:-804 amw:-591 bp:-323 iw:-55 ~apoc:536 ~logan:804 dp2:955 ~blade3:1106 ~ff07:1140 ~elek:1174
+~dd15:-2516 ~punS:-2351 ~def:-2055 ~sm3:-1890 ~asm2:-1856 ~ven1:-1705 ~inh:-1286 cm:-859 eg:-591 dph:536 ~logan:1038 ~dp2:1072 ~blade3:1106 ~ff07:1140 ~elek:1174
+~dd15:-2516 ~punS:-2351 ~def:-2055 ~sm3:-1890 ~asm2:-1856 ven2:-1705 ffh:-1437 ~inh:-1286 wv:-1121 et:-839 ~eg:-688 fws:-523 bw:-241 hk:41 sc:323 loki1:591 wif:873 ~logan:1038 ~dp2:1072 ~blade3:1106 ~ff07:1140 ~elek:1174 nmut:1621
+~dd15:-2516 ~punS:-2351 ~def:-2055 nwh:-1863 mom:-1595 ~wv:-1444 sh:-1279 mm:-983 ~eg:-818 tlt:-667 wf:-399 q:-131 hol:137 g3:405 ~fws:556 ~bw:590 ~hk:624 ~sc:658 ~loki1:809 ~logan:1038 ~dp2:1072 ~blade3:1106 ~ff07:1140 ~elek:1174 mk:1339 wbn:1621
+ff:-2399 ddb1:-2131 ven3:-1863 ~nwh:-1712 ~mom:-1561 ag:-1396 tm:-1114 si:-818 ih:-399 bnw:-57 tb:211 ec:493 ~sc:658 loki2:809 dw:1077
+~ff:-2399 ddb2:-2248 pun:-1980 bnd:-1712 ~mom:-1561 vq:-1396 ~bnw:-57 ~tb:211 ~sc:658 wm:823 ~dw:1077
+dd:-57 sw:387`;
 // IMDb user rating out of 10, and how many people voted
-const RATE=Object.fromEntries('tls 6.6 588k,orig 6.5 583k,fc 7.7 782k,wolv 6.7 537k,dofp 7.9 807k,apoc 6.8 506k,dph 5.7 239k,nmut 5.3 106k,xmen 7.3 719k,x2 7.4 632k,logan 8.1 953k,im 7.9 1.3M,hulk 6.6 587k,im2 6.9 972k,thor 7.0 998k,tfa 6.9 1.0M,av 8.0 1.6M,im3 7.1 998k,tdw 6.7 804k,ws 7.7 1.0M,g1 8.0 1.4M,aou 7.3 1.0M,am 7.2 807k,cw 7.8 967k,ds 7.5 912k,g2 7.6 860k,smh 7.4 856k,rag 7.9 929k,bp 7.3 940k,iw 8.4 1.4M,amw 6.9 517k,cm 6.7 684k,eg 8.4 1.5M,ffh 7.3 693k,bw 6.6 500k,sc 7.3 518k,et 6.2 446k,nwh 8.1 1.1M,mom 6.8 576k,tlt 6.1 487k,wf 6.6 414k,q 6.0 289k,g3 7.9 501k,tm 5.4 179k,dw 7.5 615k,bnw 5.6 207k,tb 7.1 330k,ff 6.7 317k,bnd 7.8 447k,dd 6.6 261k,wv 7.9 437k,fws 7.1 293k,hk 7.4 255k,mm 6.2 138k,vq 7.6 54k,loki1 8.2 509k,loki2 8.2 509k,sm1 7.5 1.0M,sm2 7.5 819k,sm3 6.3 729k,asm1 7.0 798k,asm2 6.6 617k,dp1 8.0 1.3M,dp2 7.6 769k,dd15 8.6 549k,ddb1 8.1 122k,ddb2 8.1 122k,mk 7.3 327k,sh 5.2 217k,si 5.8 96k,ec 5.9 53k,ag 7.1 101k,ih 4.5 73k,wm 7.4 44k,pun 7.0 63k,wbn 7.1 83k,hol 6.9 115k,wif 7.3 166k'.split(',').map(l=>{const[i,s,v]=l.split(' ');return[i,[s,v]]}));
+const RATE=Object.fromEntries('blade 7.1 340k,blade2 6.7 258k,blade3 5.8 206k,dd03 5.3 245k,elek 4.7 108k,ff05 5.8 384k,ff07 5.6 307k,ven1 6.6 624k,ven2 5.9 317k,ven3 6.0 170k,aos 7.5 239k,ac 7.8 98k,jj 7.8 244k,lc 7.2 152k,ifi 6.4 153k,def 7.2 131k,inh 4.9 32k,punS 8.4 320k,tls 6.6 588k,orig 6.5 583k,fc 7.7 782k,wolv 6.7 537k,dofp 7.9 807k,apoc 6.8 506k,dph 5.7 239k,nmut 5.3 106k,xmen 7.3 719k,x2 7.4 632k,logan 8.1 953k,im 7.9 1.3M,hulk 6.6 587k,im2 6.9 972k,thor 7.0 998k,tfa 6.9 1.0M,av 8.0 1.6M,im3 7.1 998k,tdw 6.7 804k,ws 7.7 1.0M,g1 8.0 1.4M,aou 7.3 1.0M,am 7.2 807k,cw 7.8 967k,ds 7.5 912k,g2 7.6 860k,smh 7.4 856k,rag 7.9 929k,bp 7.3 940k,iw 8.4 1.4M,amw 6.9 517k,cm 6.7 684k,eg 8.4 1.5M,ffh 7.3 693k,bw 6.6 500k,sc 7.3 518k,et 6.2 446k,nwh 8.1 1.1M,mom 6.8 576k,tlt 6.1 487k,wf 6.6 414k,q 6.0 289k,g3 7.9 501k,tm 5.4 179k,dw 7.5 615k,bnw 5.6 207k,tb 7.1 330k,ff 6.7 317k,bnd 7.8 447k,dd 6.6 261k,wv 7.9 437k,fws 7.1 293k,hk 7.4 255k,mm 6.2 138k,vq 7.6 54k,loki1 8.2 509k,loki2 8.2 509k,sm1 7.5 1.0M,sm2 7.5 819k,sm3 6.3 729k,asm1 7.0 798k,asm2 6.6 617k,dp1 8.0 1.3M,dp2 7.6 769k,dd15 8.6 549k,ddb1 8.1 122k,ddb2 8.1 122k,mk 7.3 327k,sh 5.2 217k,si 5.8 96k,ec 5.9 53k,ag 7.1 101k,ih 4.5 73k,wm 7.4 44k,pun 7.0 63k,wbn 7.1 83k,hol 6.9 115k,wif 7.3 166k'.split(',').map(l=>{const[i,s,v]=l.split(' ');return[i,[s,v]]}));
 // before you watch X: must | optional | skip. Change it freely.
 // Must: the story builds on it, or it is where the lead characters come from. A weak film can still be a must.
 // Optional: helps, or a must for one of the musts. Skip: looks related, but you lose nothing.
-const LV=Object.fromEntries(`xmen|||
+const LV=Object.fromEntries(`blade|||
+xmen|||
+blade2|blade||
 sm1|||
+dd03|||
 x2|xmen||
 sm2|sm1||
+blade3|blade blade2||
+elek||dd03|
+ff05|||
 tls|xmen x2||
 sm3|sm1 sm2||
+ff07|ff05||
 im|||
 hulk||im|
 orig||xmen x2|
@@ -176,28 +194,37 @@ av|im thor tfa|im2|hulk
 asm1|||
 im3|im av|im2|
 wolv|xmen x2 tls||orig
+aos|av|im thor|
 tdw|thor av||
 ws|tfa av||
 asm2|asm1||
 dofp|xmen x2 fc|tls wolv|orig
 g1||av|
+ac|tfa||
 dd15|||
-aou|av ws|im3|
+aou|av ws|im3|aos
 am||av ws aou|
+jj|||
 dp1||xmen|orig
-cw|im tfa av ws aou|am im2 im3|hulk
+cw|im tfa av ws aou|im2 im3 am|hulk
 apoc|fc dofp|xmen x2|
+lc||jj|
 ds|||
 logan|xmen x2|wolv dofp|tls orig
+ifi||dd15|
 g2|g1||
 smh|im av cw||
+def|dd15|jj lc ifi|
+inh|||
 rag|thor av aou|tdw ds|hulk
+punS|dd15||
 bp|cw||
 iw|im thor tfa av ws g1 aou cw ds g2 smh rag bp|im2 im3 tdw|hulk
 dp2|dp1|xmen logan|
 amw|am cw|iw|
+ven1|||
 cm||g1 iw|
-eg|im thor tfa av ws g1 aou am cw ds g2 smh rag bp iw amw|im2 im3 tdw cm|hulk
+eg|im thor tfa av ws g1 aou am cw ds g2 smh rag bp iw amw|im2 im3 tdw cm|hulk ac
 dph|fc dofp apoc||tls
 ffh|cw smh iw eg|cm|
 nmut|||
@@ -207,39 +234,41 @@ loki1|thor av rag iw eg|tdw|
 bw|av cw iw eg|im2|
 wif|tfa ds iw eg|loki1|
 sc||im3 ds iw eg|
+ven2|ven1||
 et||iw eg|
-hk|av bw iw eg|dd15|
-nwh|cw ds smh iw eg ffh sm1 sm2 asm1 asm2|sm3 dd15|
+hk|av iw eg bw|dd15|
+nwh|sm1 sm2 asm1 asm2 cw ds smh iw eg ffh|sm3 dd15|ven1 ven2
 mk|||
-mom|ds iw eg wv|nwh loki1 wif|
-mm||cm iw eg|
+mom|ds iw eg wv|loki1 wif nwh|inh
+mm||iw cm eg|
 tlt|thor rag iw eg|tdw|
-sh||hulk av rag iw eg sc dd15|
+sh||hulk av dd15 rag iw eg sc|
 wbn|||
 wf|bp iw eg||
 hol|g1 g2 iw eg||
-q|am amw iw eg|loki1|
+q|am iw amw eg|loki1|
 g3|g1 g2 iw eg|hol|tlt
-si|cm iw eg|ffh|
+si|iw cm eg|ffh|
 loki2|thor av iw eg loki1|tdw|q
-tm|cm wv mm iw eg||si
+tm|iw cm eg wv mm||si
 ec|hk|dd15|
-dw|xmen x2 logan dp1 dp2|dofp tls loki1 loki2|orig
+dw|xmen x2 dp1 logan dp2|blade ff05 tls dofp loki1 loki2|blade2 dd03 blade3 elek ff07 orig
 ag|wv|mom|
+ven3|ven1 ven2|nwh|
 bnw|hulk cw iw eg fws|et|
-ddb1|dd15|hk ec|sh
-tb|bw amw fws iw eg|hk|bnw
+ddb1|dd15|def punS hk ec|jj lc ifi sh
+tb|iw amw eg fws bw|hk|bnw
 ih|wf|im|
 ff|||
 wm|im3 sc||
-ddb2|dd15 ddb1|hk|ec
-pun|dd15|ddb1|
-bnd|cw smh iw eg nwh|ffh sm1 sm2 sm3 asm1 asm2 dd15 pun tb|hulk sh
+ddb2|dd15 ddb1|jj def punS hk|lc ec
+pun|dd15|punS ddb1|
+bnd|cw smh iw eg nwh|sm1 sm2 sm3 asm1 asm2 dd15 punS ffh tb pun|hulk sh
 vq|aou cw iw eg wv ag|ffh mom|
-dd|im thor tfa av cw rag iw eg loki1 loki2 mom xmen x2 dofp dw fws bnw tb ff|nwh wf sc tlt sm1 sm2 bnd|q et tm
-sw|im thor tfa av cw rag iw eg loki1 loki2 mom xmen x2 dofp dw fws bnw tb ff nwh bnd dd|wf sc vq|q et tm`.split('\n').map(l=>{const[i,...a]=l.split('|');return[i,a.concat(['','','']).slice(0,3).map(x=>x.split(' ').filter(Boolean))]}));
+dd|xmen x2 im thor tfa av dofp cw rag iw eg fws loki1 sc mom loki2 dw bnw tb ff|sm1 sm2 nwh tlt wf bnd|et q tm
+sw|xmen x2 im thor tfa av dofp cw rag iw eg fws loki1 sc nwh mom loki2 dw bnw tb ff bnd dd|wf vq|et q tm`.split('\n').map(l=>{const[i,...a]=l.split('|');return[i,a.concat(['','','']).slice(0,3).map(x=>x.split(' ').filter(Boolean))]}));
 const TAG=['Must','Optional','Fuck no'];
-const SHORT={sc:'Shang-Chi',mom:'Multiverse of Madness',ff:'Fantastic Four: First Steps',fws:'Falcon and the Winter Soldier',q:'Ant-Man: Quantumania',tfa:'Captain America: First Avenger',ws:'Captain America: Winter Soldier'};
+const SHORT={ff07:'Rise of the Silver Surfer',ven2:'Venom: Let There Be Carnage',sc:'Shang-Chi',mom:'Multiverse of Madness',ff:'Fantastic Four: First Steps',fws:'Falcon and the Winter Soldier',q:'Ant-Man: Quantumania',tfa:'Captain America: First Avenger',ws:'Captain America: Winter Soldier'};
 const by=Object.fromEntries(N.map(n=>[n.id,n]));
 const stage=$('stage'),keys=$('keys'),info=$('info');
 let sel=null,seen=[],cam={x:0,y:0,z:.4},pos={},box;
@@ -270,7 +299,8 @@ function wire(rows,links,tall){
   const bad=(p,q)=>{let c=0;for(const e of q.g)if(ox(e.u)>p.a&&ox(e.u)<p.b)c++;for(const e of p.g){if(ix(e.v)>q.a&&ix(e.v)<q.b)c++;for(const f of q.g)if(Math.abs(ix(e.v)-ox(f.u))<9&&e.v!=f.v)c+=50}return c}; // p sits above q
   let T;for(let pass=0;pass<6;pass++){
    T=[...gr.values()].filter(g=>g.some(e=>ox(e.u)!=ix(e.v))).map(g=>({g,a:Math.min(...g.flatMap(e=>[ox(e.u),ix(e.v)])),b:Math.max(...g.flatMap(e=>[ox(e.u),ix(e.v)]))}));
-   for(let go=true,n=0;go&&n<30;n++){go=false;for(let i=1;i<T.length;i++)if(bad(T[i],T[i-1])<bad(T[i-1],T[i])){[T[i-1],T[i]]=[T[i],T[i-1]];go=true}}
+   const B=new Map(T.map(p=>[p,new Map(T.map(q=>[q,p==q?0:bad(p,q)]))])),at=(t,L,k)=>L.reduce((s,q,i)=>s+(i<k?B.get(q).get(t):B.get(t).get(q)),0);
+   for(let go=true,n=0;go&&n<30;n++){go=false;for(const t of[...T]){const i=T.indexOf(t),L=T.filter(q=>q!=t);let k=i,c=at(t,L,i);for(let j=0;j<=L.length;j++){const d=at(t,L,j);if(d<c){c=d;k=j}}if(k!=i){L.splice(k,0,t);T=L;go=true}}}
    let hit=false;for(let i=0;i<T.length&&!hit;i++)for(let j=i+1;j<T.length&&!hit;j++)for(const e of T[i].g)for(const f of T[j].g){if(hit||e.v==f.v||Math.abs(ix(e.v)-ox(f.u))>=9)continue;hit=true;
     if(e.v.id&&e.v.ix==null)e.v.ix=e.v.x+(Math.sign(ox(e.u)-e.v.x)||1)*18;else if(f.u.id&&f.u.ox==null)f.u.ox=f.u.x+(Math.sign(ix(f.v)-f.u.x)||1)*18}
    if(!hit)break}
@@ -282,17 +312,17 @@ function build(){
  keys.innerHTML=REL.map(i=>`<button id="n-${i}"></button>`).join('');
  const rows=MAP.split('\n').map(r=>r.split(' ').map(s=>{const[k,x]=s.split(':');return k[0]=='~'?{src:k.slice(1),x:+x}:{id:k,x:+x}})).reverse(),links=rows.map(()=>[]),at={};
  rows.forEach((R,l)=>R.forEach(n=>{n.l=l;if(n.id)at[n.id]=n}));
- const tall=i=>Math.max(cap(nd[i],0).h,cap(nd[i],1).h),vias=E.map(([a,b])=>{const v=[at[a]];for(let l=at[a].l-1;l>at[b].l;l--)v.push(rows[l].find(n=>n.src==a));v.push(at[b]);
+ const tall=i=>Math.max(cap(nd[i],0).h,cap(nd[i],1).h),vias=E.map(([a,b])=>{if(at[a].l==at[b].l)return;const v=[at[a]];for(let l=at[a].l-1;l>at[b].l;l--)v.push(rows[l].find(n=>n.src==a));v.push(at[b]);
   v.slice(1).forEach((n,i)=>{const L=links[v[i].l];if(!L.some(e=>e.u==v[i]&&e.v==n))L.push({u:v[i],v:n})});return v}),w=wire(rows,links,tall);
  pos={};for(const d of nodes){const n=at[d.id],t=w.Y[n.l];pos[d.id]={w:d.w,h:d.h,x:n.x,y:t+d.h/2,b:t+tall(d.id)}}
- const lines=E.map(([i,t],n)=>({n,i,t,p:w.line(vias[n],pos[i].b+7,pos[t].y-pos[t].h/2-8)}));
+ const lines=E.map(([i,t],n)=>({n,i,t,p:vias[n]?w.line(vias[n],pos[i].b+7,pos[t].y-pos[t].h/2-8):(y=>[[pos[i].x+pos[i].w/2+8,y],[pos[t].x-pos[t].w/2-8,y]])(w.Y[at[i].l]+Math.min(pos[i].h,pos[t].h)/2)}));
  rest=new Path2D(lines.map(l=>round(l.p)).join(''));geo={rows,at,gaps:w.gaps,lines};
  window.LINES={extra:()=>exl,lit:()=>lit,at:()=>nodes.filter(d=>d.sel||d.k!=='').map(d=>({i:d.id,x:pos[d.id].x-d.w/2,y:pos[d.id].y-d.h/2,w:d.w,h:cap(d,isBold(d)).h})),cam:()=>cam,pos:()=>pos,lines,rows,N,by,LV,REL,RATE,E}; // for checking overlaps from the console
  const P=Object.values(pos);box={l:Math.min(...P.map(p=>p.x-p.w/2))-40,r:Math.max(...P.map(p=>p.x+p.w/2))+40,t:-24,b:w.end+30};
  home0=pos;box0=box;paint();for(const d of nodes)d.a=d.ta}
 const byRel=l=>[...l].sort((a,b)=>REL.indexOf(a)-REL.indexOf(b)),sum=l=>l.reduce((t,i)=>t+by[i].min,0),hrs=m=>m<600?hm(m):'about '+Math.round(m/60)+'h';
-let rest,hot=[],lit={},geo,exl=[],only=false,home0,box0,shown=new Set;
-// "Show only these": lay the pick and its related titles out as their own chart, pick at the bottom.
+let rest,hot=[],lit={},geo,exl=[],only=false,full=false,back,home0,box0,shown=new Set;
+// what a pick opens: lay the pick and its related titles out as their own chart, pick at the bottom.
 // Layers, then order with few crossings, then positions, then one horizontal track per source in each gap.
 function collapse(of){
  const inn=shown=new Set([...Object.keys(of),sel]),succ={};
@@ -367,12 +397,15 @@ function paint(){
  const q=RATE[sel];
  const li=l=>l.map(i=>`<li><button data-go="${i}"><b>${by[i].name}</b><span>${seen.includes(i)?'seen':RATE[i][0]}</span></button></li>`).join('');
  const any=lv.flat().length,btn=(d,t,x='')=>`<button data-do="${d}"${x}>${t}</button>`;
- b.innerHTML=`<div class="hd"><button id="x" data-do="x" aria-label="Close">×</button><h2>${n.name}</h2><div class="bar"><span>${lv[0].length?`${lv[0].length} must${lv[0].length>1?'s':''}, ${hrs(sum(lv[0]))}`:any?'No musts':'Nothing to watch first'}</span>${any?btn('only',only?'Full map':'Only these'):''}${btn('sheet',sheet?'Less':'Details',` aria-expanded="${sheet}"`)}</div></div><div class="bd"><p>${meta(n)}</p>${q?`<p>${q[0]} on IMDb, ${q[1]} votes</p>`:''}<p>${n.why}</p><div class="act">${any?btn('only',only?'Show full map':'Show only these',` aria-pressed="${only}"`):''}${sel=='sw'?'':btn('seen',seen.includes(sel)?'Seen. Undo':'Mark as seen')}</div>`
+ b.innerHTML=`<div class="hd"><button id="x" data-do="x" aria-label="Close">×</button><h2>${n.name}</h2><div class="bar"><span>${lv[0].length?`${lv[0].length} must${lv[0].length>1?'s':''}, ${hrs(sum(lv[0]))}`:any?'No musts':'Nothing to watch first'}</span>${any?btn('only',only?'Full map':'Only these'):''}${btn('sheet',sheet?'Less':'Details',` aria-expanded="${sheet}"`)}</div></div><div class="bd"><p>${meta(n)}</p>${q?`<p>${q[0]} on IMDb, ${q[1]} votes</p>`:''}<p>${n.why}</p><div class="act">${any?btn('only',only?'Show on full map':'Show only these',` aria-pressed="${only}"`):''}${sel=='sw'?'':btn('seen',seen.includes(sel)?'Seen. Undo':'Mark as seen')}</div>`
  +lv.map((l,k)=>l.length?`<h3 data-k="${k}">${['Must watch first','Optional','Fuck no'][k]}<span>${hrs(sum(l))}</span></h3><ul>${li(l)}</ul>${!k&&older().length?btn('more',`${more?'− Hide the':'+'} ${older().length} older title${older().length>1?'s':''} these need`,` class="more" aria-expanded="${more}"`):''}`:'').join('')+(any?'':'<h3>Nothing to watch first</h3>')+'</div>';shut()}
 // phone only: what is under the bar cannot be reached until it is opened
 const phone=()=>innerWidth<=760,BAR=84,shut=()=>{const d=info.querySelector('.bd');if(d)d.inert=phone()&&!sheet};
 function slide(v){sheet=v;if(!v&&!sel)info.hidden=true;info.classList.toggle('open',v);const b=info.querySelector('[data-do=sheet]');if(b){b.textContent=v?'Less':'Details';b.ariaExpanded=v}if(!v)info.scrollTop=0;shut()}
-const frame=()=>{const l=[sel,...(only?levels().flat():levels()[0])].map(i=>pos[i]),L=Math.min(...l.map(p=>p.x-p.w/2))-60,R=Math.max(...l.map(p=>p.x+p.w/2))+60,T=Math.min(...l.map(p=>p.y-p.h/2))-50,B=Math.max(...l.map(p=>p.b))+40,wide=!phone(),w=innerWidth-(wide?360:20),h=wide?innerHeight-80:innerHeight-BAR-30,z=lim(Math.min(.7,w/(R-L),h/(B-T)));fly({z,x:(wide?20:10)+w/2-(L+R)/2*z,y:(wide?30:15)+h/2-(T+B)/2*z})};
+const frame=()=>{const l=[sel,...(only?levels().flat():levels()[0])].map(i=>pos[i]),L=Math.min(...l.map(p=>p.x-p.w/2))-60,R=Math.max(...l.map(p=>p.x+p.w/2))+60,T=Math.min(...l.map(p=>p.y-p.h/2))-50,B=Math.max(...l.map(p=>p.b))+40,wide=!phone(),w=innerWidth-(wide?360:20),h=wide?innerHeight-80:innerHeight-BAR-30,z=lim(Math.min(.7,w/(R-L),h/(B-T)));
+ // on the full map related titles can be far apart: stay close enough to read, with the pick low on screen
+ if(!only&&z<.4){const p=pos[sel],k=.4;return fly({z:k,x:(wide?20:10)+w/2-p.x*k,y:h-10-p.b*k})}
+ fly({z,x:(wide?20:10)+w/2-(L+R)/2*z,y:(wide?30:15)+h/2-(T+B)/2*z})};
 const lim=z=>Math.min(2.5,Math.max(.07,z));
 // camera border: the map's edges stay by the edges of the screen, and a poster always reaches the middle part of it
 function bound({x,y,z}){
@@ -438,7 +471,7 @@ const fitCam=()=>{const p=innerWidth>760?[24,32,24,48]:[10,20,10,48],w=innerWidt
 const go=(i,z=Math.max(cam.z,.5))=>{const p=pos[i];fly(at(p.x,p.y+40,z))};
 const hit=(X,Y)=>{const x=(X-cam.x)/cam.z,y=(Y-cam.y)/cam.z;return nodes.find(d=>{const p=pos[d.id];return(!only||d.sel||d.k!=='')&&Math.abs(x-p.x)<d.w/2&&y>p.y-d.h/2&&y<p.b})?.id};
 // a pick that ends up cut off or behind the side text is brought back into view
-const pick=(i,f)=>{if(i!=sel)more=false;sel=i;sheet=false;paint();info.scrollTop=0;if(!i)return fly(cam);const p=pos[i],z=cam.z,l=(p.x-p.w/2)*z+cam.x,r=(p.x+p.w/2)*z+cam.x,t=(p.y-p.h/2)*z+cam.y,b=p.b*z+cam.y;if(f||only||l<0||t<0||r>innerWidth-(phone()?0:320)||b>innerHeight-(phone()?BAR:0))frame()};
+const pick=(i,f)=>{const was=only;if(i!=sel)more=false;sel=i;sheet=false;if(i&&!full){if(!was)back={...cam};only=true}paint();info.scrollTop=0;if(!i)return fly(was?back:cam);const p=pos[i],z=cam.z,l=(p.x-p.w/2)*z+cam.x,r=(p.x+p.w/2)*z+cam.x,t=(p.y-p.h/2)*z+cam.y,b=p.b*z+cam.y;if(f||was||only||l<0||t<0||r>innerWidth-(phone()?0:320)||b>innerHeight-(phone()?BAR:0))frame()};
 // drag to pan, two fingers to pinch
 const pts=new Map();let trail=[];
 stage.addEventListener('pointerdown',e=>{if(e.button>1)return;halt();if(!pts.size)moved=0;trail=[];pts.set(e.pointerId,[e.clientX,e.clientY]);if(sheet)slide(false)});
@@ -448,7 +481,7 @@ addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p){if(e.poin
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{if(!pts.delete(e.pointerId)||pts.size)return;stage.classList.remove('drag');
  // a flick keeps gliding, like any other phone screen
  const r=trail.filter(p=>e.timeStamp-p[0]<90),a=r[0],b=r.at(-1);if(e.pointerType=='touch'&&t=='pointerup'&&!still.matches&&r.length>1&&b[0]>a[0]){const v=Math.min(1,4/Math.max(.001,Math.hypot(b[1]-a[1],b[2]-a[2])/(b[0]-a[0])))/(b[0]-a[0]);fling={x:(b[1]-a[1])*v,y:(b[2]-a[2])*v};redraw()}});
-const tap=i=>{if(only&&(!i||i==sel))return;pick(i&&i!=sel?i:null)};
+const tap=i=>{if(only&&i==sel)return;pick(i&&i!=sel?i:null)};
 stage.addEventListener('click',e=>{if(moved>5&&e.detail)return;tap(hit(e.clientX,e.clientY))});
 keys.addEventListener('click',e=>{if(e.target.id)tap(e.target.id.slice(2))});
 const whole=()=>only?frame():fly(fitCam());
@@ -460,7 +493,7 @@ info.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)ret
  if(d=='x'){sheet=false;return pick(null)}
  if(d=='sheet')return slide(!sheet);
  if(d=='more'){more=!more;paint();only&&frame()}
- if(d=='only'){only=!only;sheet=false;paint();frame()}
+ if(d=='only'){only=!only;full=!only;if(only)back={...cam};sheet=false;paint();frame()}
  if(d=='seen'){seen=seen.includes(sel)?seen.filter(i=>i!=sel):[...seen,sel];try{localStorage.setItem('mcu-map',JSON.stringify(seen))}catch(q){}paint()}
  [...info.querySelectorAll(`[data-do=${d}]`)].find(b=>b.getClientRects().length)?.focus({preventScroll:true})});
 // phone: swipe the bar up for details, down to put them away
@@ -469,7 +502,7 @@ info.addEventListener('pointerdown',e=>{swiped=false;from=phone()&&e.target.clos
 addEventListener('pointerup',e=>{if(from==null)return;const dy=e.clientY-from;from=null;if(Math.abs(dy)>24){swiped=true;slide(dy<0)}});
 // double-click empty space to see everything
 stage.addEventListener('dblclick',e=>{if(!hit(e.clientX,e.clientY))whole()});
-$('about').onclick=()=>{sel=null;sheet=true;paint();const b=info;b.hidden=false;b.classList.add('open');b.innerHTML=`<div class="hd ab"><button id="x" data-do="x" aria-label="Close">×</button><h2>About</h2></div><p>Click a title to see what to watch before it. Black line: must. Grey line: optional. Dashed line: skip. Rows are in release order, oldest at the top. “Show only these” hides everything else and rearranges what is left.</p><h3>Moving around</h3><p>The map opens at Iron Man; older X-Men and Spider-Man films are above it. Drag or scroll to move. Pinch, or hold Ctrl or Cmd and scroll, to zoom. Double-click empty space to see everything. Arrow keys, +, − and 0 work too.</p><h3>Ratings</h3><p>IMDb user ratings out of 10, 29 December 2026. No critic scores. Series show the rating of the whole show, so both Loki seasons share one, and so do both Born Again seasons.</p><h3>Levels</h3><p>Must: the story builds on it, or it is where the lead characters come from, even if it is not great. Optional: it helps. Fuck no: looks related, but you lose nothing. Based on the plot summaries on Wikipedia, but still opinion.</p><p>Ratings: information courtesy of IMDb (https://www.imdb.com). Used with permission.</p><h3>Credits</h3><p>Posters load from Wikipedia and belong to Marvel, Disney, Sony and Fox. Backup logos come from Wikimedia Commons; those for Shang-Chi, No Way Home, Wakanda Forever, Falcon and the Winter Soldier, Black Widow, Secret Wars, Love and Thunder, Age of Ultron, Civil War, Doctor Strange, Homecoming, Far From Home, Eternals, Hawkeye and Ms. Marvel are CC BY-SA 4.0, the rest public domain or CC0. Dates and lengths: Wikipedia and Marvel Watchlist. Series lengths are approximate.</p>`};
+$('about').onclick=()=>{sel=null;sheet=true;paint();const b=info;b.hidden=false;b.classList.add('open');b.innerHTML=`<div class="hd ab"><button id="x" data-do="x" aria-label="Close">×</button><h2>About</h2></div><p>Click a title to see only what to watch before it. Black line: must. Grey line: optional. Dashed line: skip. “Show on full map” puts it back among everything else; × closes it.</p><h3>Moving around</h3><p>The map is in release order, oldest at the top, and opens at Iron Man. The row above it is everything older. Sideways lines go left to right. Drag or scroll to move. Pinch, or hold Ctrl or Cmd and scroll, to zoom. Double-click empty space to see everything. Arrow keys, +, − and 0 work too.</p><h3>Ratings</h3><p>IMDb user ratings out of 10, 29 December 2026. No critic scores. Series show the rating of the whole show, so both Loki seasons share one, and so do both Born Again seasons. Marvel films and series from outside the MCU are here only if something later draws on them.</p><h3>Levels</h3><p>Must: the story builds on it, or it is where the lead characters come from, even if it is not great. Optional: it helps. Fuck no: looks related, but you lose nothing. Based on the plot summaries on Wikipedia, but still opinion.</p><p>Ratings: information courtesy of IMDb (https://www.imdb.com). Used with permission.</p><h3>Credits</h3><p>Posters load from Wikipedia and belong to Marvel, Disney, Sony and Fox. Backup logos come from Wikimedia Commons; those for Shang-Chi, No Way Home, Wakanda Forever, Falcon and the Winter Soldier, Black Widow, Secret Wars, Love and Thunder, Age of Ultron, Civil War, Doctor Strange, Homecoming, Far From Home, Eternals, Hawkeye and Ms. Marvel are CC BY-SA 4.0, the rest public domain or CC0. Dates and lengths: Wikipedia and Marvel Watchlist. Series lengths are approximate.</p>`};
 addEventListener('keydown',e=>{const d={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[e.key];if(e.ctrlKey||e.metaKey)return;if(d){halt();cam.x+=d[0];cam.y+=d[1];move();e.preventDefault()}else if(e.key=='+'||e.key=='=')zoom(1.25);else if(e.key=='-')zoom(.8);else if(e.key=='0')whole();else if(e.key=='Escape')pick(null)});
 keys.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){focus=e.target.id.slice(2);go(focus)}});
 keys.addEventListener('focusout',()=>{focus='';redraw()});

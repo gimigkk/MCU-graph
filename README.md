@@ -1,9 +1,9 @@
 # MCU map
 
-An interactive map of 79 Marvel movies and series. Pick what you want to watch and it shows what to watch before it: **Must**, **Optional** or **Fuck no**. No spoilers.
+An interactive map of 97 Marvel movies and series. Pick what you want to watch and it shows what to watch before it: **Must**, **Optional** or **Fuck no**. No spoilers.
 
 - Drag or scroll to move, pinch or Ctrl/Cmd + scroll to zoom.
-- "Show only these" hides everything else and rearranges the rest.
+- Picking a title opens a small chart of only what matters for it. "Show on full map" shows it among everything else.
 - "Mark as seen" is saved in your browser only.
 - On a phone, tap or swipe up the bar at the bottom for details.
 - Add `#fps` to the address to see how smoothly it runs on your device.
@@ -16,7 +16,7 @@ Edit the `LV` table in `index.html`. One line per title: `title|musts|optionals|
 
 ## The map
 
-Rows are in release order. `E` in `index.html` holds the story lines (`from>to`), `MAP` holds where each title sits. `MAP` comes from a script that looks for an order where no two lines cross, so a new title needs a new `MAP`.
+Rows are in release order; sequels in one row sit side by side, left to right. `E` in `index.html` holds the story lines (`from>to`), `MAP` holds where each title sits. `MAP` comes from a script that looks for an order where lines do not cross (one does), so a new title needs a new `MAP`.
 
 ## Credits
 
