@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCU map</title>
+<meta name="description" content="Pick a Marvel movie or series and see what to watch before it. No spoilers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4v8M16 12H7v6M16 12h9v6' fill='none' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M2 18h10v11H2zM20 18h10v11H20z' fill='%23111'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;color-scheme:light;background:#fff;color:#111;font:15px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+[hidden]{display:none!important}
+h1,#sum{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab;overflow:hidden}
+#stage.drag,#stage.drag *{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#world svg{position:absolute;left:0;top:0;overflow:visible;width:1px;height:1px}
+/* lines: grey at rest. For a pick: black = must, grey = optional, dashed = skip */
+path{fill:none;stroke-linejoin:round}
+g[data-i]{stroke:#c8c8c8;stroke-width:calc(3px*var(--lz,1))}g.x{display:none}
+.pick g[data-i]{opacity:0}.pick g.hot{opacity:1}
+.pick g.hot[data-k="0"]{stroke:#111;stroke-width:calc(5px*var(--lz,1))}
+.pick g.hot[data-k="1"]{stroke:#a0a0a0}
+.pick g.hot[data-k="2"]{stroke:#b8b8b8;stroke-dasharray:calc(9px*var(--lz,1)) calc(9px*var(--lz,1))}
+/* posters */
+.n{position:absolute;text-align:center;user-select:none;-webkit-user-select:none;transition:opacity .15s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.n .im{position:relative;display:block}
+.n .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.n .alt{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:18px 14px;background:#f3f3f3;font-size:26px;line-height:1.15}
+.n .alt img{width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.n .t{display:block;margin:12px -15px 0;font-size:25px;line-height:1.15;text-wrap:balance}
+.n .m{display:block;margin:4px -15px 0;font-size:22px;line-height:1.2;color:#666}
+.n.big .t{font-size:34px;margin-top:16px}.n.big .m{font-size:26px}
+.n i{position:absolute;left:0;bottom:calc(100% + 7px);font:400 22px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;white-space:nowrap}
+.pick .n{opacity:.08}.pick .n.near,.pick .n.sel{opacity:1}
+.n.sel .im{outline:calc(5px*var(--lz,1)) solid #111}
+.n.sel .t,.n[data-k="0"] .t,.n[data-k="0"] i{font-weight:700}
+.n[data-k="1"] .im{opacity:.6}.n[data-k="1"] i,.n[data-k="2"] i,.n[data-k="2"] .t{color:#666}
+.n[data-k="2"] .im{opacity:.35;filter:grayscale(1)}.n[data-k="2"] .t{text-decoration:line-through}
+.n.seen:not(.sel) .im{opacity:.3}
+.only .n:not(.near):not(.sel){opacity:0;visibility:hidden}.only #ex{animation:in .2s .25s both}@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.n{transition:none}.only #ex{animation:none}}
+/* side text */
+#info{position:fixed;z-index:5;right:0;top:0;bottom:0;width:320px;overflow:auto;padding:28px 28px 40px;background:#fff;border-left:1px solid #e6e6e6}
+#info h2{margin:0 36px 4px 0;font-size:22px;line-height:1.2;letter-spacing:-.02em}#info p{margin:4px 0;color:#666}
+#info h3{display:flex;justify-content:space-between;margin:32px 0 6px;font-size:15px}#info h3 span{font-weight:400;color:#666}
+#info ul{list-style:none;margin:0;padding:0}
+#info li button{display:flex;justify-content:space-between;gap:16px;width:100%;padding:6px 0}#info li button:hover b,#info .act button:hover,#more:hover,#about:hover{text-decoration:underline}
+#info li b{font-weight:400}#info li span{flex:none;color:#666;font-variant-numeric:tabular-nums}
+#info [data-k="2"]+ul b{color:#666;text-decoration:line-through}
+#more{padding:6px 0;color:#666}#info .act{display:flex;gap:20px;margin-top:10px}#info .act button{min-height:32px;text-decoration:underline;text-decoration-color:#bbb;text-underline-offset:3px}
+#x{position:absolute;right:14px;top:18px;width:44px;height:44px;font-size:24px;text-align:center;color:#666}
+#foot{position:fixed;z-index:4;left:0;bottom:0;display:flex;gap:16px;padding:0 20px;background:#fff;color:#666;font-size:14px;line-height:44px}#about{min-width:44px;min-height:44px}
+@media(max-width:760px){#info{left:0;width:auto;top:auto;height:44%;border-left:0;border-top:1px solid #e6e6e6;padding:20px 20px 32px}#x{right:8px;top:8px}}
+</style></head><body>
+<div id="stage"><div id="world"></div></div>
+<h1>MCU map</h1><p id="sum" aria-live="polite"></p>
+<div id="info" role="region" aria-label="Selected title" hidden></div>
+<div id="foot"><button id="about">About</button><span id="net" hidden>Offline, so no posters.</span></div>
+<script>
+{
+const $=i=>document.getElementById(i),ART={"xmen":["en/8/81/X-MenfilmPoster.jpg",0.674],"logan":["en/3/37/Logan_2017_poster.jpg",0.675],"hulk":["en/f/f0/The_Incredible_Hulk_%28film%29_poster.jpg",0.677],"thor":["en/9/95/Thor_%28film%29_poster.jpg",0.677],"av":["en/8/8a/The_Avengers_%282012_film%29_poster.jpg",0.677],"tdw":["en/7/7f/Thor_The_Dark_World_poster.jpg",0.677],"g1":["en/3/33/Guardians_of_the_Galaxy_%28film%29_poster.jpg",0.677],"am":["en/1/12/Ant-Man_%28film%29_poster.jpg",0.677],"ds":["en/a/a1/Doctor_Strange_%282016_film%29_poster.jpg",0.677],"smh":["en/f/f9/Spider-Man_Homecoming_poster.jpg",0.677],"bp":["en/d/d6/Black_Panther_%28film%29_poster.jpg",0.675],"amw":["en/2/2c/Ant-Man_and_the_Wasp_poster.jpg",0.675],"eg":["en/0/0d/Avengers_Endgame_poster.jpg",0.675],"bw":["en/e/e9/Black_Widow_%282021_film%29_poster.jpg",0.674],"et":["en/9/9b/Eternals_%28film%29_poster.jpeg",0.676],"mom":["en/1/17/Doctor_Strange_in_the_Multiverse_of_Madness_poster.jpg",0.674],"wf":["en/3/3b/Black_Panther_Wakanda_Forever_poster.jpg",0.675],"g3":["en/7/74/Guardians_of_the_Galaxy_Vol._3_poster.jpg",0.674],"dw":["en/4/4c/Deadpool_%26_Wolverine_poster.jpg",0.674],"tb":["en/9/90/Thunderbolts%2A_poster.jpg",0.676],"bnd":["en/9/9a/Spider-Man_Brand_New_Day_poster.jpg",0.667],"sw":["commons/7/7a/Avengers_Secret_Wars_logo.jpg",2.367],"fws":["en/9/9a/The_Falcon_and_the_Winter_Soldier_logo.png",1.784],"mm":["en/a/ac/Ms._Marvel_%28miniseries%29_logo.jpg",1.781],"loki1":["en/c/c9/Loki_season_1_poster.jpeg",0.674],"x2":["en/3/3e/X2_poster.jpg",0.677],"im":["en/0/02/Iron_Man_%282008_film%29_poster.jpg",0.677],"im2":["en/e/ed/Iron_Man_2_poster.jpg",0.677],"tfa":["en/3/37/Captain_America_The_First_Avenger_poster.jpg",0.677],"im3":["en/1/19/Iron_Man_3_poster.jpg",0.675],"ws":["en/9/9e/Captain_America_The_Winter_Soldier_poster.jpg",0.677],"aou":["en/f/ff/Avengers_Age_of_Ultron_poster.jpg",0.677],"cw":["en/5/53/Captain_America_Civil_War_poster.jpg",0.677],"g2":["en/3/32/Guardians_of_the_Galaxy_Vol._2_poster.jpg",0.674],"rag":["en/7/7d/Thor_Ragnarok_poster.jpg",0.675],"iw":["en/4/4d/Avengers_Infinity_War_poster.jpg",0.675],"cm":["en/4/4e/Captain_Marvel_%28film%29_poster.jpg",0.675],"ffh":["en/b/bd/Spider-Man_Far_From_Home_poster.jpg",0.675],"sc":["en/7/74/Shang-Chi_and_the_Legend_of_the_Ten_Rings_poster.jpeg",0.674],"nwh":["en/0/00/Spider-Man_No_Way_Home_poster.jpg",0.667],"tlt":["en/8/88/Thor_Love_and_Thunder_poster.jpeg",0.675],"q":["en/3/30/Ant-Man_and_the_Wasp_Quantumania_poster.jpg",0.672],"tm":["en/7/7a/The_Marvels_poster.jpg",0.674],"bnw":["en/a/a4/Captain_America_Brave_New_World_poster.jpg",0.674],"ff":["en/1/13/The_Fantastic_Four_First_Steps_poster.jpg",0.676],"dd":["en/e/ee/Avengers_Doomsday_poster.jpg",0.693],"wv":["en/2/20/WandaVision_logo.png",1.736],"hk":["en/7/7a/Hawkeye_%28miniseries%29_logo.png",1.781],"vq":["en/d/d5/VisionQuest_logo.jpg",1.5],"loki2":["en/4/4b/Loki_season_2_poster.jpg",0.674],"sm2":["en/4/4e/Spider-Man_2_USA_poster.jpg",0.676],"asm2":["en/2/24/The_Amazing_Spider-Man_2_poster.jpg",0.676],"dd15":["en/8/8a/Daredevil_%28TV_series%29_logo.jpg",1.784],"mk":["en/a/a8/Moon_Knight_%28miniseries%29_logo.jpg",1.781],"ec":["en/9/99/Echo_%28miniseries%29_logo.jpg",1.828],"hol":["en/e/e3/The_Guardians_of_the_Galaxy_Holiday_Special_poster.jpg",0.674],"sm3":["en/7/7a/Spider-Man_3%2C_International_Poster.jpg",0.681],"dp1":["en/2/23/Deadpool_%282016_poster%29.png",0.668],"ddb1":["en/7/7d/Daredevil_Born_Again_season_1_poster.jpg",0.675],"sh":["en/3/32/She-Hulk_Attorney_at_Law_logo.jpg",1.778],"ag":["en/7/70/Agatha_All_Along_logo.jpg",1.776],"pun":["en/a/a0/The_Punisher_One_Last_Kill_poster.jpg",0.675],"wif":["en/b/b6/What_If...%3F_%28TV_series%29_logo.png",1.78],"sm1":["en/6/6c/Spider-Man_%282002_film%29_poster.jpg",0.679],"asm1":["en/e/e0/The_Amazing_Spider-Man_%28film%29_poster.jpg",0.674],"dp2":["en/c/cf/Deadpool_2_poster.jpg",0.675],"ddb2":["en/0/02/Daredevil_Born_Again_season_2_poster.jpeg",0.675],"si":["en/9/91/Secret_Invasion_%28miniseries%29_logo.jpg",2.551],"ih":["en/e/e9/Ironheart_%28miniseries%29_logo.png",2.111],"wbn":["en/0/06/Werewolf_by_Night_%28TV_special%29_poster.jpg",0.677],"wm":["en/b/bd/Wonder_Man_(TV_series)_logo.png",1.78]},LOGO={"mm":"logos/mm.png","hk":"logos/hk.png","g2":"logos/g2.png","et":"logos/et.png","cm":"logos/cm.png","smh":"logos/smh.png","bp":"logos/bp.png","ffh":"logos/ffh.png","cw":"logos/cw.png","ds":"logos/ds.png","q":"logos/q.png","amw":"logos/amw.png","am":"logos/am.png","rag":"logos/rag.png","aou":"logos/aou.png","tlt":"logos/tlt.png","g1":"logos/g1.png","hulk":"logos/hulk.png","tdw":"logos/tdw.png","thor":"logos/thor.png","im":"logos/im.png","im3":"logos/im3.png","im2":"logos/im2.png","mom":"logos/mom.png","tfa":"logos/tfa.png","bw":"logos/bw.png","sw":"logos/sw.png","dd":"logos/dd.png","bnd":"logos/bnd.png","fws":"logos/fws.png","wv":"logos/wv.png","ff":"logos/ff.png","tb":"logos/tb.png","bnw":"logos/bnw.png","dw":"logos/dw.png","sc":"logos/sc.png","wf":"logos/wf.png","nwh":"logos/nwh.png","iw":"logos/iw.png","eg":"logos/eg.png","av":"logos/av.png","xmen":"logos/xmen.png","x2":"logos/x2.jpg","loki1":"logos/loki.png","loki2":"logos/loki.png"};
+// lanes: name, colour, row in the "need" view, row in the "all" view
+const L={x:['X-Men','#c98a00'],l:['Loki','#0a8a4a'],t:['Thor','#3b7dd8'],s:['Iron Man and Spider-Man','#d92b2b'],g:['Guardians','#7a4fd0'],a:['Avengers','#111'],c:['Captain America','#1450c8'],w:['Black Widow and the Thunderbolts*','#a3123f'],m:['Doctor Strange, Wanda and Vision','#c2309a'],p:['Black Panther and Shang-Chi','#5b2ca0'],v:['Captain Marvel','#e0591b'],o:['Ant-Man, Eternals, Fantastic Four','#0089a8']};
+const LA={x:-5,l:-4,t:-3,s:-2,g:-1,a:0,c:1,w:2,m:3,p:4,v:5,o:6};
+// id, title, year, minutes, lane, column in "all", [column,row] in "need" or 0, watch number, what to know
+const N=[
+['xmen','X-Men',2000,104,'x',0,[0,-2],1,'The original X-Men, Professor X and Magneto.'],
+['x2','X2: X-Men United',2003,134,'x',1,[1,-2],2,'The original X-Men again.'],
+['logan','Logan',2017,137,'x',7,0,0,'Hugh Jackman as an older Wolverine.'],
+['im','Iron Man',2008,126,'s',0,0,0,'Tony Stark. The MCU starts here.'],
+['hulk','The Incredible Hulk',2008,112,'a',1,0,0,'Bruce Banner, played by Edward Norton.'],
+['im2','Iron Man 2',2010,125,'s',1,0,0,'More Tony Stark, plus Black Widow.'],
+['thor','Thor',2011,115,'t',2,0,0,'Thor and his brother Loki.'],
+['tfa','Captain America: The First Avenger',2011,124,'c',2,[0,0],3,'Steve Rogers, in the Second World War.'],
+['av','The Avengers',2012,143,'a',3,[1,0],4,'The first big team-up.'],
+['im3','Iron Man 3',2013,130,'s',4,0,0,'Tony Stark after The Avengers.'],
+['tdw','Thor: The Dark World',2013,112,'t',4,0,0,'Thor and Loki again.'],
+['ws','Captain America: The Winter Soldier',2014,136,'c',4,0,0,'Steve Rogers in a spy thriller.'],
+['g1','Guardians of the Galaxy',2014,121,'g',4,0,0,'The space crew.'],
+['aou','Avengers: Age of Ultron',2015,141,'a',5,0,0,'The second team-up. Introduces Wanda and Vision.'],
+['am','Ant-Man',2015,117,'o',5,0,0,'Scott Lang, in a heist comedy.'],
+['cw','Captain America: Civil War',2016,147,'c',6,0,0,'Team Cap against Team Iron Man.'],
+['ds','Doctor Strange',2016,115,'m',6,0,0,'Stephen Strange and magic.'],
+['g2','Guardians of the Galaxy Vol. 2',2017,136,'g',7,0,0,'The space crew again.'],
+['smh','Spider-Man: Homecoming',2017,133,'s',7,0,0,'Tom Holland’s first solo film.'],
+['rag','Thor: Ragnarok',2017,130,'t',7,0,0,'Thor, but funny.'],
+['bp','Black Panther',2018,134,'p',7,0,0,'T’Challa and Wakanda.'],
+['iw','Avengers: Infinity War',2018,149,'a',9,[2,0],5,'Everyone against Thanos.'],
+['amw','Ant-Man and the Wasp',2018,118,'o',8,0,0,'Scott Lang and Hope van Dyne.'],
+['cm','Captain Marvel',2019,124,'v',9,0,0,'Carol Danvers, in the 1990s.'],
+['eg','Avengers: Endgame',2019,181,'a',10,[3,0],6,'Straight after Infinity War. The big one.'],
+['ffh','Spider-Man: Far From Home',2019,129,'s',11,0,0,'Tom Holland’s Peter on a school trip to Europe.'],
+['wv','WandaVision',2021,322,'m',11,0,0,'Series. Wanda and Vision.'],
+['fws','The Falcon and the Winter Soldier',2021,302,'c',11,0,0,'Series. Sam and Bucky.'],
+['loki1','Loki season 1',2021,286,'l',11,[4,-1],7,'Series. Loki and the time police.'],
+['bw','Black Widow',2021,134,'w',11,0,0,'Natasha, and her sister Yelena.'],
+['sc','Shang-Chi and the Legend of the Ten Rings',2021,132,'p',11,[3,2],8,'Shang-Chi. Stands mostly alone.'],
+['et','Eternals',2021,156,'o',11,0,0,'A big new team. Stands mostly alone.'],
+['hk','Hawkeye',2021,279,'w',12,0,0,'Series. Clint Barton and Kate Bishop.'],
+['nwh','Spider-Man: No Way Home',2021,148,'s',12,[4,1],9,'Tom Holland’s third. Go in blind.'],
+['mom','Doctor Strange in the Multiverse of Madness',2022,126,'m',13,[5,1],10,'Doctor Strange and Wanda.'],
+['mm','Ms. Marvel',2022,271,'v',12,0,0,'Series. Kamala Khan.'],
+['tlt','Thor: Love and Thunder',2022,119,'t',13,0,0,'Thor and Jane Foster.'],
+['wf','Black Panther: Wakanda Forever',2022,161,'p',13,[4,2],11,'Wakanda again.'],
+['q','Ant-Man and the Wasp: Quantumania',2023,124,'o',14,0,0,'Scott Lang and family.'],
+['g3','Guardians of the Galaxy Vol. 3',2023,150,'g',14,0,0,'The last one for this Guardians line-up.'],
+['loki2','Loki season 2',2023,297,'l',15,[5,-1],12,'Series. Straight on from season 1.'],
+['tm','The Marvels',2023,105,'v',15,0,0,'Carol, Monica and Kamala.'],
+['dw','Deadpool & Wolverine',2024,128,'x',16,[6,-2],13,'Deadpool and Wolverine join the MCU.'],
+['bnw','Captain America: Brave New World',2025,118,'c',17,[5,2],14,'Sam Wilson as Captain America.'],
+['tb','Thunderbolts*',2025,127,'w',17,[6,2],15,'Yelena, Bucky and a team of misfits.'],
+['ff','The Fantastic Four: First Steps',2025,114,'o',17,[6,-1],16,'Meet the Fantastic Four. Stands alone.'],
+['bnd','Spider-Man: Brand New Day',2026,145,'s',18,0,0,'Tom Holland’s fourth.'],
+['vq','VisionQuest',2026,480,'m',18,[6,1],17,'Series. Vision, after WandaVision.'],
+['dd','Avengers: Doomsday',2026,150,'a',19.6,[7.6,0],18,'Out since 18 December 2026. The Avengers, the Fantastic Four and the X-Men, with Robert Downey Jr. as Doctor Doom.'],
+['sw','Avengers: Secret Wars',2027,0,'a',21.4,[9.4,0],19,'The next movie, on 17 December 2027. No other MCU film is scheduled in between. The date could move. Stay away from the cast list.']
+].concat([
+['sm1','Spider-Man',2002,121,'s',0,0,0,'Tobey Maguire’s Spider-Man. Where it all started.'],
+['sm2','Spider-Man 2',2004,127,'s',0,0,0,'Tobey Maguire again. Many people’s favourite.'],
+['sm3','Spider-Man 3',2007,139,'s',0,0,0,'Tobey Maguire’s last solo one. Messy.'],
+['asm1','The Amazing Spider-Man',2012,136,'s',0,0,0,'Andrew Garfield’s Spider-Man.'],
+['asm2','The Amazing Spider-Man 2',2014,142,'s',0,0,0,'Andrew Garfield again.'],
+['dp1','Deadpool',2016,108,'x',0,0,0,'Wade Wilson. Very much not for kids.'],
+['dp2','Deadpool 2',2018,119,'x',0,0,0,'More Wade Wilson.'],
+['dd15','Daredevil',2015,2100,'w',0,0,0,'Series, three seasons, originally on Netflix. Matt Murdock and Wilson Fisk.'],
+['ddb1','Daredevil: Born Again season 1',2025,430,'w',0,0,0,'Series. Matt Murdock returns.'],
+['ddb2','Daredevil: Born Again season 2',2026,390,'w',0,0,0,'Series. Straight on from season 1.'],
+['pun','The Punisher: One Last Kill',2026,51,'w',0,0,0,'TV special. Frank Castle.'],
+['mk','Moon Knight',2022,294,'m',0,0,0,'Series. Stands almost completely alone.'],
+['sh','She-Hulk',2022,300,'a',0,0,0,'Series. A legal comedy about Bruce Banner’s cousin.'],
+['si','Secret Invasion',2023,275,'v',0,0,0,'Series. Nick Fury.'],
+['ec','Echo',2024,220,'w',0,0,0,'Series. Maya Lopez from Hawkeye.'],
+['ag','Agatha All Along',2024,379,'m',0,0,0,'Series. Agatha from WandaVision.'],
+['ih','Ironheart',2025,305,'s',0,0,0,'Series. Riri Williams from Wakanda Forever.'],
+['wm','Wonder Man',2026,250,'s',0,0,0,'Series. An actor in Hollywood. Stands mostly alone.'],
+['wif','What If...?',2021,860,'l',0,0,0,'Animated series, three seasons. What-if versions of the films.'],
+['wbn','Werewolf by Night',2022,53,'m',0,0,0,'TV special. An old-school monster film. Stands alone.'],
+['hol','Guardians Holiday Special',2022,42,'g',0,0,0,'TV special. Short and silly.']
+]).map(a=>({id:a[0],name:a[1],yr:a[2],min:a[3],ln:a[4],A:[a[5],LA[a[4]]],M:a[6],no:a[7],why:a[8]}));
+// placement: one line per stage, top to bottom, id@column. Column 0 is the core Avengers line.
+const FULL=['thor@-2 im@-1 hulk@0 tfa@1','im2@-1','av@0','g1@-3 tdw@-2 im3@-1 aou@0 ws@1 am@2','g2@-3 rag@-2 ds@-1 cw@1','smh@1 bp@2 amw@3','sm1@-6 iw@0 cm@1','sm2@-6 asm1@-5 eg@0 xmen@10',
+'sm3@-6 asm2@-5 ffh@-4 wv@-3 mm@-1 fws@1 bw@2 si@3 hol@4 tlt@5 q@6 sh@7 dd15@8 loki1@9 x2@10','nwh@-4 ag@-2 tm@-1 hk@3 g3@4 wf@5 et@6 mk@7 ddb1@8 logan@10 dp1@11','ec@3 wbn@4 ih@6 wif@7 ddb2@8 dp2@11',
+'bnd@-4 mom@-3 vq@-2 bnw@1 tb@2 sc@3 ff@6 wm@7 pun@8 loki2@9 dw@10','dd@0','sw@0'];
+const spots=t=>Object.fromEntries(t.flatMap((l,r)=>l.split(' ').map(a=>{const[i,c]=a.split('@');return[i,[+c,r]]})));
+// main links are always drawn; every other link appears only when its poster is picked
+const chain=t=>new Set(t.split(' ').flatMap(l=>{const p=l.split('>');return p.slice(1).flatMap((b,i)=>b.split(',').map(x=>p[i]+'>'+x))}));
+const MAIN=chain('thor>av im2>av hulk>av tfa>av>aou>iw>eg thor>tdw>rag>iw im>im2 tfa>ws>cw>smh,bp,amw aou>cw am>cw g1>g2>iw ds>iw smh>iw bp>iw cm>eg amw>eg eg>ffh,wv,fws,hol,tlt,q,loki1,dd sm1>sm2>sm3>nwh asm1>asm2>nwh ffh>nwh>bnd,mom wv>mom,tm,ag ag>vq mm>tm fws>bnw,tb bw>tb,hk hk>ec hol>g3 wf>ih dd15>ddb1>ddb2>pun loki1>loki2 xmen>x2>logan>dw dp1>dp2>dw bnd>dd mom>dd vq>dd bnw>dd tb>dd sc>dd ff>dd loki2>dd dw>dd wf>dd dd>sw');
+// IMDb user rating out of 10, and how many people voted
+const RATE=Object.fromEntries('xmen 7.3 719k,x2 7.4 632k,logan 8.1 953k,im 7.9 1.3M,hulk 6.6 587k,im2 6.9 972k,thor 7.0 998k,tfa 6.9 1.0M,av 8.0 1.6M,im3 7.1 998k,tdw 6.7 804k,ws 7.7 1.0M,g1 8.0 1.4M,aou 7.3 1.0M,am 7.2 807k,cw 7.8 967k,ds 7.5 912k,g2 7.6 860k,smh 7.4 856k,rag 7.9 929k,bp 7.3 940k,iw 8.4 1.4M,amw 6.9 517k,cm 6.7 684k,eg 8.4 1.5M,ffh 7.3 693k,bw 6.6 500k,sc 7.3 518k,et 6.2 446k,nwh 8.1 1.1M,mom 6.8 576k,tlt 6.1 487k,wf 6.6 414k,q 6.0 289k,g3 7.9 501k,tm 5.4 179k,dw 7.5 615k,bnw 5.6 207k,tb 7.1 330k,ff 6.7 317k,bnd 7.8 447k,dd 6.6 261k,wv 7.9 437k,fws 7.1 293k,hk 7.4 255k,mm 6.2 138k,vq 7.6 54k,loki1 8.2 509k,loki2 8.2 509k,sm1 7.5 1.0M,sm2 7.5 819k,sm3 6.3 729k,asm1 7.0 798k,asm2 6.6 617k,dp1 8.0 1.3M,dp2 7.6 769k,dd15 8.6 549k,ddb1 8.1 122k,ddb2 8.1 122k,mk 7.3 327k,sh 5.2 217k,si 5.8 96k,ec 5.9 53k,ag 7.1 101k,ih 4.5 73k,wm 7.4 44k,pun 7.0 63k,wbn 7.1 83k,hol 6.9 115k,wif 7.3 166k'.split(',').map(l=>{const[i,s,v]=l.split(' ');return[i,[s,v]]}));
+// before you watch X: must | optional | skip. Change it freely.
+// Must: the story builds on it, or it is where the lead characters come from. A weak film can still be a must.
+// Optional: helps, or a must for one of the musts. Skip: looks related, but you lose nothing.
+const LV=Object.fromEntries(`im|||
+hulk||im|
+im2|im||
+thor||im|
+tfa|||
+av|im thor tfa|im2|hulk
+im3|im av|im2|
+tdw|thor av||
+ws|tfa av||
+g1||av|
+aou|av ws|im3|
+am||av ws aou|
+cw|im tfa av ws aou|am im2 im3|hulk
+ds|||
+g2|g1||
+smh|im av cw||
+rag|thor av aou|tdw ds|hulk
+bp|cw||
+iw|im thor tfa av ws g1 aou cw ds g2 smh rag bp|im2 im3 tdw|hulk
+amw|am cw|iw|
+cm||g1 iw|
+eg|im thor tfa av ws g1 aou am cw ds g2 smh rag bp iw amw|im2 im3 tdw cm|hulk
+ffh|cw smh iw eg|cm|
+wv|aou cw iw eg|cm|
+fws|tfa ws cw iw eg||
+loki1|thor av rag iw eg|tdw|
+bw|av cw iw eg|im2|
+sc||im3 ds iw eg|
+et||iw eg|
+hk|av bw iw eg|dd15|
+nwh|cw ds smh iw eg ffh sm1 sm2 asm1 asm2|sm3 dd15|
+mom|ds iw eg wv|nwh loki1 wif|
+mm||cm iw eg|
+tlt|thor rag iw eg|tdw|
+wf|bp iw eg||
+q|am amw iw eg|loki1|
+hol|g1 g2 iw eg||
+g3|g1 g2 iw eg|hol|tlt
+loki2|thor av iw eg loki1|tdw|q
+tm|cm wv mm iw eg||si
+si|cm iw eg|ffh|
+sm1|||
+sm2|sm1||
+sm3|sm1 sm2||
+asm1|||
+asm2|asm1||
+dp1||xmen|
+dp2|dp1|xmen logan|
+xmen|||
+x2|xmen||
+logan|xmen x2||
+dw|xmen x2 logan dp1 dp2|loki1 loki2|
+dd15|||
+ddb1|dd15|hk ec|sh
+ddb2|dd15 ddb1|hk|ec
+pun|dd15|ddb1|
+ec|hk|dd15|
+sh||hulk av rag iw eg sc dd15|
+mk|||
+wbn|||
+ag|wv|mom|
+ih|wf|im|
+wm|im3 sc||
+wif|tfa ds iw eg|loki1|
+bnw|hulk cw iw eg fws|et|
+tb|bw amw fws iw eg|hk|bnw
+ff|||
+bnd|cw smh iw eg nwh|ffh sm1 sm2 sm3 asm1 asm2 dd15 pun tb|hulk sh
+vq|aou cw iw eg wv ag|ffh mom|
+dd|im thor tfa av cw rag iw eg loki1 loki2 mom xmen x2 dw fws bnw tb ff|nwh wf sc tlt sm1 sm2 bnd|q et tm
+sw|im thor tfa av cw rag iw eg loki1 loki2 mom xmen x2 dw fws bnw tb ff nwh bnd dd|wf sc vq|q et tm`.split('\n').map(l=>{const[i,...a]=l.split('|');return[i,a.concat(['','','']).slice(0,3).map(x=>x.split(' ').filter(Boolean))]}));
+const TAG=['Must','Optional','Fuck no'],REL='sm1 xmen x2 sm2 sm3 im hulk im2 thor tfa av asm1 im3 tdw ws asm2 g1 dd15 aou am dp1 cw ds logan g2 smh rag bp iw dp2 amw cm eg ffh wv fws loki1 bw wif sc et hk nwh mk mom mm tlt sh wbn wf hol q g3 si loki2 tm ec ag dw bnw ddb1 tb ih ff wm ddb2 pun bnd vq dd sw'.split(' ');
+
+const SF=spots(FULL);
+for(const n of N)n.A=SF[n.id];
+const SHORT={sc:'Shang-Chi',mom:'Multiverse of Madness',ff:'Fantastic Four: First Steps',fws:'Falcon and the Winter Soldier',q:'Ant-Man: Quantumania',tfa:'Captain America: First Avenger',ws:'Captain America: Winter Soldier'};
+const by=Object.fromEntries(N.map(n=>[n.id,n]));
+// from, to, what carries over, m = only in the "need" view (skips a title that is not shown there)
+// story links as from>to; a trailing * is a minor one
+const E='sm1>sm2 sm2>sm3 sm3>nwh asm1>asm2 asm2>nwh dp1>dp2 dp2>dw dd15>ddb1 ddb1>ddb2 ddb2>pun dd15>pun hk>ec ec>ddb1 wv>ag wf>ih g2>hol eg>hol hol>g3 loki1>wif cm>si im3>wm sc>wm im3>sc pun>bnd rag>tlt xmen>x2 x2>logan logan>dw x2>dw* im>im2 im2>av hulk>av thor>av tfa>av av>im3 av>tdw av>aou tfa>ws ws>aou ws>cw aou>cw thor>tdw tdw>rag rag>iw g1>g2 g2>iw am>cw cw>amw amw>eg cw>smh cw>bp cw>bw smh>iw ds>iw bp>iw av>iw* aou>iw iw>eg cm>eg eg>ffh ffh>nwh eg>nwh* eg>loki1 eg>wv eg>fws eg>bnw* eg>hk eg>tlt eg>g3 eg>q loki1>loki2 q>loki2 loki2>dw bw>hk bw>tb fws>tb fws>bnw hulk>bnw et>bnw nwh>mom wv>mom wv>vq ag>vq wv>tm cm>tm mm>tm bp>wf nwh>bnd dw>dd loki2>dd ff>dd bnd>dd tlt>dd eg>dd bnw>dd tb>dd mom>dd vq>dd wf>dd sc>dd dd>sw'.split(' ').map(p=>{const[a,b]=p.replace('*','').split('>');return p.endsWith('*')?[a,b,'','m']:[a,b,'']});
+const stage=$('stage'),world=$('world');
+const view='all';let sel=null,seen=[],cam={x:0,y:0,z:.4},pos={},es=[],box;
+try{seen=(JSON.parse(localStorage.getItem('mcu-map'))||[]).filter(i=>by[i])}catch(e){}
+const hm=m=>((m>=60?Math.floor(m/60)+'h ':'')+(m%60?m%60+'m':'')).trim();
+const size=n=>{const r=ART[n.id][1];if(n.id=='dd')return[320,Math.round(320/r)];if(n.id=='sw')return[440,Math.round(440/r)];return r>1?[232,Math.round(232/r)]:[204,300]};
+const show=/^(Series|Animated)/,dur=n=>show.test(n.why)?'about '+hm(Math.round(n.min/30)*30):hm(n.min);
+const meta=n=>n.id=='dd'?'18 December 2026, 2h 30m':n.id=='sw'?'17 December 2027':`${n.yr}${show.test(n.why)?' series':''}, ${dur(n)}`;
+
+const round=p=>{p=p.filter((a,i)=>!i||Math.abs(a[0]-p[i-1][0])+Math.abs(a[1]-p[i-1][1])>1);let d='M'+p[0];
+ for(let i=1;i<p.length-1;i++){const[a,b,c]=[p[i-1],p[i],p[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.hypot(c[0]-b[0],c[1]-b[1]),r=Math.min(22,l/2,m/2);
+ d+=`L${b[0]+(a[0]-b[0])*r/l},${b[1]+(a[1]-b[1])*r/l}Q${b} ${b[0]+(c[0]-b[0])*r/m},${b[1]+(c[1]-b[1])*r/m}`}return d+'L'+p.at(-1)};
+function build(){
+ const all=view=='all',S=N.filter(n=>all||n.M);pos={};
+ const has=new Set(S.map(n=>n.id));es=E.filter(e=>has.has(e[0])&&has.has(e[1])&&(all?!e[3]:1));
+ world.innerHTML=`<svg aria-hidden="true"></svg>`+[...S].sort((a,b)=>(all?a.A:a.M)[1]-(all?b.A:b.M)[1]||(all?a.A:a.M)[0]-(all?b.A:b.M)[0]).map(n=>{const[w,h]=size(n),lg=LOGO[n.id];return`<button class="n ${w>300?'big':''}" id="n-${n.id}" style="width:${w}px"><span class="im" style="height:${h}px"><span class="alt">${lg?`<img alt="" draggable="false" src="${lg}">`:SHORT[n.id]||n.name}</span><img class="po" alt="" draggable="false" src="https://upload.wikimedia.org/wikipedia/${ART[n.id][0]}" onerror="this.remove();document.getElementById('net').hidden=false"><i></i></span><span class="t">${SHORT[n.id]||n.name}</span><span class="m">${n.yr}${RATE[n.id]?`, ${RATE[n.id][0]}/10`:''}</span></button>`}).join('');
+ // place: columns are evenly spaced, each stage is as tall as its tallest title needs
+ const PX=268,GAP=78,at={},H={};for(const n of S){const[c,r]=all?n.A:n.M;at[n.id]=[c,r];H[n.id]=$('n-'+n.id).offsetHeight}
+ const stages=FULL.length,Y=[];let y=0;for(let q=0;q<stages;q++){Y[q]=y;y+=Math.max(...S.filter(n=>at[n.id][1]==q).map(n=>H[n.id]))+GAP+(q==stages-3?26:0)}
+ for(const n of S){const[c,q]=at[n.id],[w,h]=size(n),x=c*PX,e=$('n-'+n.id);pos[n.id]={w,h,x,y:Y[q]+h/2,b:Y[q]+H[n.id]};e.style.left=x-w/2+'px';e.style.top=Y[q]+'px'}
+ // lines: down out of a poster, along one shared gap, down into the next. No poster ever sits on a line.
+ const taken=new Set(S.map(n=>at[n.id].join())),clear=(c,a,b)=>{for(let q=a+1;q<b;q++)if(taken.has(c+','+q))return false;return true};
+ const main=MAIN,isM=e=>main.has(e[0]+'>'+e[1]),deg={};es.filter(isM).forEach(e=>deg[e[1]]=(deg[e[1]]||0)+1);
+ const lines=es.map(e=>{const A=pos[e[0]],B=pos[e[1]],[c,q]=at[e[0]],[k,t]=at[e[1]],y0=A.b+7,y1=B.y-B.h/2-8;
+  if(!isM(e))return null;
+  if(c==k&&clear(c,q,t))return[[A.x,y0],[B.x,y1]];
+  const low=clear(c,q,t)&&(deg[e[1]]>1||!clear(k,q,t)),my=(low?Y[t]:Y[q+1])-(e[1]=='dd'?52:42)+(t==11?(e[0]=='wv'?-14:e[0]=='nwh'?10:0):0);
+  return[[A.x,y0],[A.x,my],[B.x,my],[B.x,y1]]});
+ const svg=lines.map((p,i)=>`<g data-i="${i}"${p?'':' class="x"'}>${p?`<path d="${round(p)}"/>`:''}</g>`).join('');
+ world.querySelector('svg').innerHTML=svg+'<g id="ex"></g>';
+ geo={at,Y,lines};window.LINES={extra:()=>exl,lines,es,N,by,LV,REL,RATE,MAIN,E}; // for checking overlaps from the console
+ const P=Object.values(pos);box={l:Math.min(...P.map(p=>p.x-p.w/2))-40,r:Math.max(...P.map(p=>p.x+p.w/2))+40,t:Math.min(...P.map(p=>p.y-p.h/2))-24,b:Math.max(...P.map(p=>p.y+p.h/2))+110};
+ home0=pos;box0=box;world.className=all?'all':'';paint()}
+const byRel=l=>[...l].sort((a,b)=>REL.indexOf(a)-REL.indexOf(b)),sum=l=>l.reduce((t,i)=>t+by[i].min,0),hrs=m=>m<600?hm(m):'about '+Math.round(m/60)+'h';
+let geo,exl=[],only=false,home0,box0,shown=new Set;
+// "Show only these": lay the pick and its related titles out as their own chart, pick at the bottom.
+// Layers, then order with few crossings, then positions, then one horizontal track per source in each gap.
+function collapse(of){
+ const inn=shown=new Set([...Object.keys(of),sel]),succ={};
+ const lvl=i=>i==sel?0:of[i][0];
+ // skips hang straight off the pick; nothing is routed through them
+ for(const a of Object.keys(of)){const to=k=>[...inn].filter(b=>b==sel?LV[b][k].includes(a):lvl(b)<2&&LV[b][k].includes(a)),m=lvl(a)<2?to(0):[];succ[a]=m.length?m:lvl(a)<2?to(1):[];if(lvl(a)==0&&!succ[a].includes(sel))succ[a].push(sel);if(!succ[a].length)succ[a]=[sel]}
+ succ[sel]=[];
+ // drop a line when a longer route already shows it, but only a route that is at least as important: a must never hides behind an optional
+ const raw=Object.fromEntries(Object.entries(succ).map(([k,v])=>[k,[...v]])),via=(a,b,k)=>a==b||(lvl(a)<=k&&raw[a].some(c=>via(c,b,k)));
+ for(const a of Object.keys(of))succ[a]=raw[a].filter(b=>!raw[a].some(c=>c!=b&&via(c,b,lvl(a))));
+ const memo={},lay=i=>memo[i]??=i==sel?0:1+Math.max(...succ[i].map(lay)),rows=[],node={},links=[],routes=[];
+ const add=(k,l,o)=>node[k]??=((rows[l]??=[]).push(node[k]={l,near:[],...o}),node[k]);
+ for(const i of inn)add(i,lay(i),{id:i,x:home0[i].x,w:home0[i].w+44});
+ const link=(u,v,src)=>{if(!u.near.includes(v)){u.near.push(v);v.near.push(u);links.push({u,v,src})}};
+ for(const a in succ)for(const b of succ[a]){const via=[node[a]];for(let l=lay(a)-1;l>lay(b);l--)via.push(add(a+'|'+l,l,{x:home0[a].x,w:24}));via.push(node[b]);via.slice(1).forEach((v,i)=>link(via[i],v,a));routes.push({i:a,t:b,via})}
+ // order inside each layer
+ const gapLinks=rows.map((_,l)=>links.filter(e=>e.u.l==l)),num=()=>rows.forEach(R=>R.forEach((n,i)=>n.o=i)),cross=()=>{num();let c=0;for(const G of gapLinks)for(let i=0;i<G.length;i++)for(let j=0;j<i;j++)if((G[i].u.o-G[j].u.o)*(G[i].v.o-G[j].v.o)<0)c++;return c};
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ let top=1e9,win;for(let s0=0;s0<14&&top;s0++){
+ rows.forEach(R=>{if(s0)R.forEach(n=>n.r=s0<3?(s0==1?n.x:-n.x)*(n.near[0]?.x??1):rnd());R.sort((a,b)=>s0?a.r-b.r:a.x-b.x)});let best=cross(),keep=rows.map(R=>[...R]);
+ for(let t=0;t<30&&best;t++){const seq=t%2?rows.keys():[...rows.keys()].reverse();for(const l of seq){num();for(const n of rows[l]){const q=n.near.filter(m=>t%2?m.l<l:m.l>l);n.c=q.length?q.reduce((a,m)=>a+m.o/rows[m.l].length,0)/q.length:n.o/rows[l].length}rows[l].sort((a,b)=>a.c-b.c||a.o-b.o)}const c=cross();if(c<best){best=c;keep=rows.map(R=>[...R])}}
+ rows.splice(0,rows.length,...keep);
+ // neighbour swaps clean up what the sweeps miss
+ for(let go=true;go&&best;){go=false;for(const R of rows)for(let i=1;i<R.length;i++){[R[i-1],R[i]]=[R[i],R[i-1]];const c=cross();if(c<best){best=c;go=true}else[R[i-1],R[i]]=[R[i],R[i-1]]}}
+ if(best<top){top=best;win=rows.map(R=>[...R])}}
+ rows.splice(0,rows.length,...win);num();
+ // pull every title towards its neighbours while keeping the order and the spacing
+ const sep=(a,b)=>(a.w+b.w)/2,settle=R=>{let off=0;const bl=[];R.forEach((n,i)=>{off+=i?sep(R[i-1],n):0;n.off=off;let b={s:(n.want-off)*n.near.length,k:n.near.length,m:[n]};while(bl.length&&bl.at(-1).s/bl.at(-1).k>b.s/b.k){const p=bl.pop();b={s:p.s+b.s,k:p.k+b.k,m:[...p.m,...b.m]}}bl.push(b)});for(const b of bl)for(const n of b.m)n.x=b.s/b.k+n.off};
+ rows.forEach(R=>{R.forEach(n=>n.want=0);settle(R)});
+ for(let t=0;t<120;t++)for(const l of t%2?rows.keys():[...rows.keys()].reverse()){for(const n of rows[l])n.want=n.near.reduce((a,m)=>a+m.x,0)/n.near.length;settle(rows[l])}
+ // straighten tiny kinks
+ for(let t=0;t<4;t++)for(const R of rows)R.forEach((n,i)=>{for(const m of[...n.near].sort((a,b)=>Math.abs(a.x-n.x)-Math.abs(b.x-n.x)))if(m.x!=n.x&&Math.abs(m.x-n.x)<140&&!n.near.some(q=>q.x==n.x)&&(!i||m.x-R[i-1].x>=sep(R[i-1],n))&&(i==R.length-1||R[i+1].x-m.x>=sep(n,R[i+1]))){n.x=m.x;break}});
+ // tracks: one per source, or a single shared one into the pick
+ const Y=[],track=new Map,ox=n=>n.ox??n.x,ix=n=>n.ix??n.x;let y=0;
+ for(let l=rows.length-1;l>=0;l--){Y[l]=y;const hgt=Math.max(0,...rows[l].filter(n=>n.id).map(n=>$('n-'+n.id).offsetHeight));y+=hgt;if(!l)break;
+  const gr=new Map;for(const e of gapLinks[l]){const k=l==1?'pick':e.u;gr.has(k)?gr.get(k).push(e):gr.set(k,[e])}
+  const bad=(p,q)=>{let c=0;for(const e of q.g)if(ox(e.u)>p.a&&ox(e.u)<p.b)c++;for(const e of p.g){if(ix(e.v)>q.a&&ix(e.v)<q.b)c++;for(const f of q.g)if(Math.abs(ix(e.v)-ox(f.u))<9&&e.v!=f.v)c+=50}return c}; // p sits above q
+  let T;for(let pass=0;pass<6;pass++){
+   T=[...gr.values()].filter(g=>g.some(e=>ox(e.u)!=ix(e.v))).map(g=>({g,a:Math.min(...g.flatMap(e=>[ox(e.u),ix(e.v)])),b:Math.max(...g.flatMap(e=>[ox(e.u),ix(e.v)]))}));
+   for(let go=true,n=0;go&&n<30;n++){go=false;for(let i=1;i<T.length;i++)if(bad(T[i],T[i-1])<bad(T[i-1],T[i])){[T[i-1],T[i]]=[T[i],T[i-1]];go=true}}
+   let hit=false;for(let i=0;i<T.length&&!hit;i++)for(let j=i+1;j<T.length&&!hit;j++)for(const e of T[i].g)for(const f of T[j].g){if(hit||e.v==f.v||Math.abs(ix(e.v)-ox(f.u))>=9)continue;hit=true;
+    if(e.v.id&&e.v.ix==null)e.v.ix=e.v.x+(Math.sign(ox(e.u)-e.v.x)||1)*18;else if(f.u.id&&f.u.ox==null)f.u.ox=f.u.x+(Math.sign(ix(f.v)-f.u.x)||1)*18}
+   if(!hit)break}
+  // sources that never meet can share a track
+  const lanes=[];for(const g of T){let k=lanes.length;while(k&&lanes[k-1].every(o=>(o.b+30<g.a||g.b+30<o.a)&&!bad(o,g)&&!bad(g,o)))k--;(lanes[k]??=[]).push(g);for(const e of g.g)track.set(e,k)}
+  for(const e of gapLinks[l])track.set(e,y+30+22*(track.get(e)??0));y+=30+22*Math.max(1,lanes.length)+26}
+ pos={...home0};for(const i of inn){const n=node[i],p=home0[i];pos[i]={...p,x:n.x,y:Y[n.l]+p.h/2,b:Y[n.l]+$('n-'+i).offsetHeight}}
+ exl=routes.map(q=>{const p=[[ox(q.via[0]),pos[q.i].b+7]];q.via.slice(1).forEach((v,i)=>{const u=q.via[i],ty=track.get(gapLinks[u.l].find(e=>e.u==u&&e.v==v));if(ox(u)!=ix(v))p.push([ox(u),ty],[ix(v),ty])});const B=pos[q.t];p.push([ix(node[q.t]),B.y-B.h/2-(q.t==sel?14:8)]);return{i:q.i,t:q.t,k:of[q.i][0],p}}).sort((a,b)=>b.k-a.k);
+ const P=[...inn].map(i=>pos[i]);box={l:Math.min(...P.map(p=>p.x-p.w/2))-40,r:Math.max(...P.map(p=>p.x+p.w/2))+40,t:-24,b:y+30};
+ return exl.map(a=>`<g data-i="e" class="hot" data-k="${a.k}"><path d="${round(a.p)}"/></g>`).join('')}
+// Titles with no drawn link on to another labelled title get their own line to the pick. They all merge into one trunk beside it.
+function extra(of,hot){
+ exl=[];if(!sel)return'';
+ const{at,Y,lines}=geo,B=pos[sel],[bc,br]=at[sel],rows=Y.length,gap=q=>Y[q]-(q==rows-2?80:66),ty=gap(br),end=B.y-B.h/2-(sel=='sw'||sel=='dd'?16:14),out=new Set(hot.map(i=>es[i][0]));
+ const hit=(x,a,b)=>Object.values(pos).some(p=>Math.abs(x-p.x)<p.w/2+8&&Math.min(a,b)<p.b&&Math.max(a,b)>p.y-p.h/2);
+ const src=Object.keys(of).filter(i=>!out.has(i)).map(i=>{const p=pos[i],[c,q]=at[i],up=q<br;return{i,k:of[i][0],p,sx:up?p.x:p.x+40,sy:up?p.b+7:p.y-p.h/2-5,gy:up?gap(q+1):gap(q),line:up&&c==bc&&!hit(p.x,p.b+2,B.y-B.h/2-2)}});
+ const far=src.filter(a=>!a.line&&a.gy!=ty);let X=B.x;
+ if(far.length){const a=Math.min(ty,...far.map(f=>f.gy)),b=Math.max(ty,...far.map(f=>f.gy)),segs=hot.flatMap(i=>lines[i].slice(1).map((q,n)=>[lines[i][n],q])),cost=x=>segs.filter(([p,q])=>p[1]==q[1]&&p[1]>a&&p[1]<b&&x>Math.min(p[0],q[0])&&x<Math.max(p[0],q[0])).length*300+Math.abs(x-B.x)+far.reduce((t,f)=>t+Math.abs(f.sx-x),0)/far.length;
+  const c=[B.x];for(let n=-13;n<14;n++)c.push(B.x+134+268*n);X=c.filter(x=>!hit(x,a,b)).sort((p,q)=>cost(p)-cost(q))[0]}
+ exl=src.sort((a,b)=>b.k-a.k).map(a=>({i:a.i,k:a.k,p:a.line?[[a.sx,a.sy],[B.x,end]]:a.gy==ty?[[a.sx,a.sy],[a.sx,ty],[B.x,ty],[B.x,end]]:[[a.sx,a.sy],[a.sx,a.gy],[X,a.gy],[X,ty],[B.x,ty],[B.x,end]]}));
+ return exl.map(a=>`<g data-i="e" class="hot" data-k="${a.k}"><path d="${round(a.p)}"/></g>`).join('')}
+let more=false;
+// what the musts need themselves and that is not listed yet, one step back
+const older=()=>{const has=new Set(LV[sel].flat());return[...new Set(LV[sel][0].flatMap(i=>LV[i][0]))].filter(i=>!has.has(i))};
+const levels=()=>sel?LV[sel].map((l,k)=>byRel(more&&!k?[...l,...older()]:l)):[[],[],[]];
+function paint(){
+ if(!sel||!LV[sel].flat().length)only=false;pos=home0;box=box0;
+ const lv=levels(),of={};lv.forEach((l,k)=>l.forEach((i,j)=>of[i]=[k,j+1]));
+ world.classList.toggle('pick',!!sel);world.classList.toggle('only',only);
+ // main story lines between labelled titles light up, also when one unlabelled title sits in between
+ const lit={},to=i=>i==sel||of[i],ln=geo.lines;if(sel&&!only){es.forEach((e,i)=>{if(ln[i]&&of[e[0]]&&to(e[1]))lit[i]=of[e[0]][0]});
+  const has=new Set(Object.keys(lit).map(i=>es[i][0]));for(const a of Object.keys(of).filter(a=>!has.has(a)).sort((a,b)=>of[a][0]-of[b][0]))es.forEach((e,i)=>{if(ln[i]&&e[0]==a)es.forEach((f,j)=>{if(ln[j]&&f[0]==e[1]&&to(f[1]))for(const n of[i,j])lit[n]=Math.min(lit[n]??9,of[a][0])})})}
+ es.forEach((e,i)=>{const g=world.querySelector(`[data-i="${i}"]`);g.classList.toggle('hot',i in lit);g.dataset.k=lit[i]??''});
+ for(const i in pos){const b=$('n-'+i),c=b.classList,o=of[i],t=b.querySelector('i');c.toggle('near',!!o);c.toggle('sel',i==sel);b.dataset.k=i==sel?'s':o?o[0]:'';c.toggle('seen',seen.includes(i));t.dataset.k=i==sel?'s':o?o[0]:'';t.textContent=o?TAG[o[0]]:'';b.setAttribute('aria-pressed',i==sel)}
+ $('ex').innerHTML=only?collapse(of):extra(of,Object.keys(lit).map(Number));
+ for(const i in home0){const a=home0[i],b=pos[i];$('n-'+i).style.transform=a==b?'':`translate(${b.x-a.x}px,${b.y-b.h/2-a.y+a.h/2}px)`}
+ const top=$('ex').parentNode;top.append($('ex'));for(const k of[2,1,0])top.append(...Object.keys(lit).filter(i=>lit[i]==k).map(i=>world.querySelector(`[data-i="${i}"]`))); // musts drawn on top
+
+ const todo=lv[0].filter(i=>!seen.includes(i));
+ $('sum').textContent=!sel?`${N.length} titles. Click what you want to watch to see what to watch before it.`:!lv.flat().length?'No homework. Press play.':!lv[0].length?'Nothing you must watch first.':!todo.length?'You have seen every must. Press play.':`${todo.length} must${todo.length>1?'s':''} first, ${hrs(sum(todo))}.`;
+ const n=by[sel],b=$('info');b.hidden=!n;if(!n)return;
+ const q=RATE[sel];
+ const li=l=>l.map(i=>`<li><button data-go="${i}"><b>${by[i].name}</b><span>${seen.includes(i)?'seen':RATE[i][0]}</span></button></li>`).join('');
+ b.innerHTML=`<button id="x" aria-label="Close">×</button><h2>${n.name}</h2><p>${meta(n)}</p>${q?`<p>${q[0]} on IMDb, ${q[1]} votes</p>`:''}<p>${n.why}</p><div class="act">${lv.flat().length?`<button id="only" aria-pressed="${only}">${only?'Show full map':'Show only these'}</button>`:''}${sel=='sw'?'':`<button id="seen">${seen.includes(sel)?'Seen. Undo':'Mark as seen'}</button>`}</div>`
+ +lv.map((l,k)=>l.length?`<h3 data-k="${k}">${['Must watch first','Optional','Fuck no'][k]}<span>${hrs(sum(l))}</span></h3><ul>${li(l)}</ul>${!k&&older().length?`<button id="more" aria-expanded="${more}">${more?'− Hide the':'+'} ${older().length} older title${older().length>1?'s':''} these need</button>`:''}`:'').join('')+(lv.flat().length?'':'<h3>Nothing to watch first</h3>')}
+const frame=()=>{const l=[sel,...(only?levels().flat():levels()[0])].map(i=>pos[i]),L=Math.min(...l.map(p=>p.x-p.w/2))-60,R=Math.max(...l.map(p=>p.x+p.w/2))+60,T=Math.min(...l.map(p=>p.y-p.h/2))-50,B=Math.max(...l.map(p=>p.b))+40,wide=innerWidth>760,w=innerWidth-(wide?360:20),h=wide?innerHeight-80:innerHeight*.56-30,z=lim(Math.min(.7,w/(R-L),h/(B-T)));fly({z,x:(wide?20:10)+w/2-(L+R)/2*z,y:(wide?30:15)+h/2-(T+B)/2*z})};
+const lim=z=>Math.min(2.5,Math.max(.07,z));
+// camera border: the map's edges stay by the edges of the screen, and a poster always reaches the middle part of it
+function bound({x,y,z}){
+ const open=!$('info').hidden,wide=innerWidth>760,W=innerWidth-(open&&wide?320:0),H=innerHeight*(open&&!wide?.56:1),fit=(v,lo,hi)=>Math.min(Math.max(v,Math.min(lo,hi)),Math.max(lo,hi)),pad=30,mx=W*.22,my=H*.22;
+ x=fit(x,pad-box.l*z,W-pad-box.r*z);y=fit(y,pad-box.t*z,H-pad-box.b*z);
+ let near;for(const i in pos){if(only&&!shown.has(i))continue;const p=pos[i],l=(p.x-p.w/2)*z+x,r=(p.x+p.w/2)*z+x,t=(p.y-p.h/2)*z+y,b=p.b*z+y,dx=r<mx?mx-r:l>W-mx?W-mx-l:0,dy=b<my?my-b:t>H-my?H-my-t:0,c=Math.hypot(dx,dy);if(!near||c<near[0])near=[c,dx,dy];if(!c)break}
+ return{x:x+near[1],y:y+near[2],z}}
+function apply(){const q=.45/cam.z,s=world.style;s.setProperty('--lz',Math.min(2.4,Math.max(1,q)));s.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.z})`}
+const move=()=>{cam=bound(cam);apply()};
+const zoom=(f,x=innerWidth/2,y=innerHeight/2)=>{const z=lim(Math.max(cam.z*f,Math.min(cam.z,fitCam().z*.9)));cam.x=x-(x-cam.x)*z/cam.z;cam.y=y-(y-cam.y)*z/cam.z;cam.z=z;move()};
+let raf;function fly(t){t=bound(t);cancelAnimationFrame(raf);const a={...cam},s=performance.now();if(matchMedia('(prefers-reduced-motion:reduce)').matches){cam=t;return apply()}
+ (function f(n){const k=Math.min(1,Math.max(0,(n-s)/420)),e=1-(1-k)**3;for(const q of'xyz')cam[q]=a[q]+(t[q]-a[q])*e;apply();if(k<1)raf=requestAnimationFrame(f)})(s)}
+const at=(x,y,z)=>({z,x:innerWidth/2-x*z,y:innerHeight/2-y*z});
+const fitCam=()=>{const p=innerWidth>760?[24,32,24,48]:[10,20,10,48],w=innerWidth-p[0]-p[2],h=innerHeight-p[1]-p[3],z=lim(Math.min(w/(box.r-box.l),h/(box.b-box.t)));return{z,x:p[0]+w/2-(box.l+box.r)/2*z,y:p[1]+h/2-(box.t+box.b)/2*z}};
+const go=(i,z=Math.max(cam.z,.5))=>{const p=pos[i];fly(at(p.x,p.y+40,z))};
+// a pick that ends up cut off or behind the side text is brought back into view
+const pick=(i,f)=>{if(i!=sel)more=false;sel=i;paint();$('info').scrollTop=0;if(!i)return fly(cam);const b=$('n-'+i).getBoundingClientRect(),wide=innerWidth>760;if(f||only||b.left<0||b.top<0||b.right>innerWidth-(wide?320:0)||b.bottom>innerHeight*(wide?1:.56))frame()};
+// drag to pan, two fingers to pinch
+const pts=new Map();let moved=0;
+stage.addEventListener('pointerdown',e=>{if(e.button>1)return;cancelAnimationFrame(raf);if(!pts.size)moved=0;pts.set(e.pointerId,[e.clientX,e.clientY])});
+addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const q=[e.clientX,e.clientY];
+ if(pts.size==1){moved+=Math.hypot(q[0]-p[0],q[1]-p[1]);if(moved>5)stage.classList.add('drag');cam.x+=q[0]-p[0];cam.y+=q[1]-p[1];pts.set(e.pointerId,q);move()}
+ else{const o=[...pts].find(a=>a[0]!=e.pointerId)[1],d=a=>Math.hypot(a[0]-o[0],a[1]-o[1]);moved=99;cam.x+=(q[0]-p[0])/2;cam.y+=(q[1]-p[1])/2;const f=d(q)/Math.max(1,d(p));pts.set(e.pointerId,q);zoom(f,(q[0]+o[0])/2,(q[1]+o[1])/2)}});
+for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{pts.delete(e.pointerId);if(!pts.size)stage.classList.remove('drag')});
+stage.addEventListener('click',e=>{if(moved>5&&e.detail)return;const b=e.target.closest('.n');if(only&&(!b||b.id.slice(2)==sel))return;pick(b?b.id.slice(2)==sel?null:b.id.slice(2):null)});
+const whole=()=>only?frame():fly(fitCam());
+// scroll pans (shift for sideways), pinch or ctrl/cmd + scroll zooms
+stage.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(raf);const u=e.deltaMode?33:1;
+ if(e.ctrlKey||e.metaKey)zoom(Math.exp(-Math.max(-60,Math.min(60,e.deltaY*u))*(Math.abs(e.deltaY)>=90?.004:.01)),e.clientX,e.clientY);
+ else{const sh=e.shiftKey&&!e.deltaX;cam.x-=(sh?e.deltaY:e.deltaX)*u;cam.y-=(sh?0:e.deltaY)*u;move()}},{passive:false});
+$('info').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return pick(g.dataset.go,1);if(e.target.id=='x'){pick(null)}
+ if(e.target.id=='more'){more=!more;paint();only&&frame();$('more').focus({preventScroll:true})}
+ if(e.target.id=='only'){only=!only;paint();frame();$('only').focus({preventScroll:true})}
+ if(e.target.id=='seen'){seen=seen.includes(sel)?seen.filter(i=>i!=sel):[...seen,sel];try{localStorage.setItem('mcu-map',JSON.stringify(seen))}catch(q){}paint()}});
+// double-click empty space to see everything
+stage.addEventListener('dblclick',e=>{if(!e.target.closest('.n'))whole()});
+$('about').onclick=()=>{sel=null;paint();const b=$('info');b.hidden=false;b.innerHTML=`<button id="x" aria-label="Close">×</button><h2>About</h2><p>Click a title to see what to watch before it. Black line: must. Grey line: optional. Dashed line: skip. “Show only these” hides everything else and rearranges what is left.</p><h3>Moving around</h3><p>Drag or scroll to move. Pinch, or hold Ctrl or Cmd and scroll, to zoom. Double-click empty space to see everything. Arrow keys, +, − and 0 work too.</p><h3>Ratings</h3><p>IMDb user ratings out of 10, 29 December 2026. No critic scores. Series show the rating of the whole show, so both Loki seasons share one, and so do both Born Again seasons.</p><h3>Levels</h3><p>Must: the story builds on it, or it is where the lead characters come from, even if it is not great. Optional: it helps. Fuck no: looks related, but you lose nothing. Based on the plot summaries on Wikipedia, but still opinion.</p><p>Ratings: information courtesy of IMDb (https://www.imdb.com). Used with permission.</p><h3>Credits</h3><p>Posters load from Wikipedia and belong to Marvel, Disney, Sony and Fox. Backup logos come from Wikimedia Commons; those for Shang-Chi, No Way Home, Wakanda Forever, Falcon and the Winter Soldier, Black Widow, Secret Wars, Love and Thunder, Age of Ultron, Civil War, Doctor Strange, Homecoming, Far From Home, Eternals, Hawkeye and Ms. Marvel are CC BY-SA 4.0, the rest public domain or CC0. Dates and lengths: Wikipedia and Marvel Watchlist. Series lengths are approximate.</p>`};
+addEventListener('keydown',e=>{const d={ArrowLeft:[90,0],ArrowRight:[-90,0],ArrowUp:[0,90],ArrowDown:[0,-90]}[e.key];if(e.ctrlKey||e.metaKey)return;if(d){cam.x+=d[0];cam.y+=d[1];move();e.preventDefault()}else if(e.key=='+'||e.key=='=')zoom(1.25);else if(e.key=='-')zoom(.8);else if(e.key=='0')whole();else if(e.key=='Escape')pick(null)});
+world.addEventListener('focusin',e=>{const b=e.target.closest('.n');stage.scrollTo(0,0);if(b&&b.matches(':focus-visible')&&!pts.size)go(b.id.slice(2))});
+// open at the top of the flow, as wide as fits
+let touched=false;const home=()=>{const w=innerWidth,z=w>760?.55:.45;cam={z,x:w/2-(pos.im.x+pos.hulk.x)/2*z,y:40-(box.t+24)*z};move()};
+for(const t of['pointerdown','wheel','keydown'])addEventListener(t,()=>touched=true,{capture:true,passive:true});
+build();home();document.fonts?.ready.then(()=>{build();if(!touched)home()});addEventListener('resize',()=>touched?move():home());
+}
+</script></body></html>
