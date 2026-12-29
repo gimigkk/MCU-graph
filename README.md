@@ -5,6 +5,8 @@ An interactive map of 71 Marvel movies and series. Pick what you want to watch a
 - Drag or scroll to move, pinch or Ctrl/Cmd + scroll to zoom.
 - "Show only these" hides everything else and rearranges the rest.
 - "Mark as seen" is saved in your browser only.
+- On a phone, tap or swipe up the bar at the bottom for details.
+- Add `#fps` to the address to see how smoothly it runs on your device.
 
 It is one static page. Open `index.html` or serve the folder; there is nothing to build.
 
